@@ -1,0 +1,11 @@
+{
+  "main": "dist/osmcities.cjs",
+  "output": "dist/sea-prep.blob",
+  "disableExperimentalSEAWarning": true,
+  "useCodeCache": true,
+  "assets": {
+    "index.html": "public/index.html",
+    "styles.css": "public/styles.css",
+    "app.js": "public/app.js"
+  }
+}

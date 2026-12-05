@@ -9,10 +9,32 @@
  */
 
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { isSeaRuntime } from "./sea.js";
+
+const MODULE_DIR =
+  typeof __dirname === "string"
+    ? __dirname
+    : path.dirname(fileURLToPath(import.meta.url));
+
+function getDefaultCacheDir() {
+  if (process.env.OSMCITIES_CACHE_DIR) {
+    return path.resolve(process.env.OSMCITIES_CACHE_DIR);
+  }
+  if (isSeaRuntime()) {
+    if (process.platform === "darwin") {
+      return path.join(os.homedir(), "Library", "Caches", "osmCities");
+    }
+    const xdg = process.env.XDG_CACHE_HOME;
+    return xdg
+      ? path.join(xdg, "osmCities")
+      : path.join(os.homedir(), ".cache", "osmCities");
+  }
+  return path.resolve(MODULE_DIR, "..", ".cache");
+}
 
 export const APP_NAME = "osmCities";
 export const APP_VERSION = "0.1.0";
@@ -407,7 +429,7 @@ function zoomFromBbox(bbox, placeType = "") {
 
 export class OSMClient {
   constructor({ cacheDir, fetchImpl } = {}) {
-    this.cacheDir = cacheDir || path.resolve(__dirname, "..", ".cache");
+    this.cacheDir = cacheDir || getDefaultCacheDir();
     this.tilesDir = path.join(this.cacheDir, "tiles");
     this.fetch = fetchImpl || globalThis.fetch.bind(globalThis);
     this._tileMem = new Map();

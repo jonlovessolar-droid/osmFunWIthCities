@@ -6,6 +6,7 @@
  *   node src/index.js [--host 127.0.0.1] [--port 8050] [--no-browser]
  */
 
+import { isSeaRuntime } from "./sea.js";
 import { startServer } from "./server.js";
 
 function parseArgs(argv) {
@@ -27,7 +28,8 @@ function parseArgs(argv) {
     } else if (arg === "--no-browser") {
       options.openBrowser = false;
     } else if (arg === "--help" || arg === "-h") {
-      console.log("Usage: node src/index.js [--host 127.0.0.1] [--port 8050] [--no-browser]");
+      const cmd = isSeaRuntime() ? "osmcities" : "node src/index.js";
+      console.log(`Usage: ${cmd} [--host 127.0.0.1] [--port 8050] [--no-browser]`);
       process.exit(0);
     }
   }

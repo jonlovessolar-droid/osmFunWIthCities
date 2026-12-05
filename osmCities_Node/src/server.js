@@ -9,9 +9,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { APP_NAME, APP_VERSION, OSMClient } from "./osmClient.js";
+import { getSeaAssetBuffer, isSeaRuntime } from "./sea.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
+const MODULE_DIR =
+  typeof __dirname === "string"
+    ? __dirname
+    : path.dirname(fileURLToPath(import.meta.url));
+export const PUBLIC_DIR = path.resolve(MODULE_DIR, "..", "public");
 
 const TILE_PATH_RE = /^\/api\/tiles\/(\d+)\/(\d+)\/(\d+)\.png$/;
 
@@ -57,6 +61,23 @@ async function sendStaticFile(res, relativePath) {
   const rel = path.relative(PUBLIC_DIR, resolved);
   if (rel.startsWith("..") || path.isAbsolute(rel)) {
     sendError(res, 403, "Forbidden");
+    return;
+  }
+
+  if (isSeaRuntime()) {
+    const assetKey = rel.split(path.sep).join("/");
+    const data = getSeaAssetBuffer(assetKey);
+    if (!data) {
+      sendError(res, 404, "Not Found");
+      return;
+    }
+    const ext = path.extname(assetKey).toLowerCase();
+    res.writeHead(200, {
+      "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+      "Content-Length": data.length,
+      "Cache-Control": "no-cache",
+    });
+    res.end(data);
     return;
   }
 

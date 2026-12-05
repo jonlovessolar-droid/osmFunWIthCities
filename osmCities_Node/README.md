@@ -20,8 +20,19 @@ node src/index.js --port 8050 --no-browser
 ## Test
 
 ```bash
-cd osnCities_Node
+cd osmCities_Node
 npm test
+```
+
+## Build Standalone macOS Binary
+
+Builds a self-contained Apple Silicon / Intel macOS executable (`dist/osmcities`) using Node.js Single Executable Applications (SEA) with `public/` assets embedded:
+
+```bash
+cd osmCities_Node
+npm install
+npm run build:mac
+./dist/osmcities
 ```
 
 ## Features
