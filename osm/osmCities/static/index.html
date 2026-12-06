@@ -105,7 +105,7 @@
     </section>
 
     <!-- Colorful Bubble Group Section -->
-    <section id="bubblesPanel" class="bubbles-panel glass-panel" aria-label="Most populated cities bubble group">
+    <section id="bubblesPanel" class="bubbles-panel glass-panel bubbles-collapsed" aria-label="Most populated cities bubble group">
       <div class="panel-header">
         <div>
           <span class="section-eyebrow">OPENSTREETMAP POPULATION CLUSTER</span>
@@ -133,17 +133,17 @@
           <button
             type="button"
             id="toggleBubblesBtn"
-            class="bubble-toggle-switch is-on"
+            class="bubble-toggle-switch"
             role="switch"
-            aria-checked="true"
+            aria-checked="false"
             aria-controls="bubbleStageWrap"
-            title="Toggle visibility of clickable bubble links"
+            title="Show clickable bubble links"
           >
             <span class="bubble-toggle-label">Bubbles</span>
             <span class="bubble-toggle-track" aria-hidden="true">
               <span class="bubble-toggle-thumb"></span>
             </span>
-            <span id="toggleBubblesBtnText" class="bubble-toggle-state">Show</span>
+            <span id="toggleBubblesBtnText" class="bubble-toggle-state">Hide</span>
           </button>
           <button type="button" id="refreshCitiesBtn" class="ghost-btn" title="Re-query live OpenStreetMap API">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -176,7 +176,7 @@
         </div>
       </div>
 
-      <div id="bubbleStageWrap" class="bubble-stage-wrap">
+      <div id="bubbleStageWrap" class="bubble-stage-wrap hidden">
         <div id="bubbleLoading" class="bubble-loading">
           <div class="neon-spinner"></div>
           <p>Querying OpenStreetMap API for major world cities…</p>
@@ -198,6 +198,8 @@
           <div class="segmented-control compact" role="group" aria-label="Map tile visual style">
             <button type="button" id="styleStandardBtn" class="seg-btn active" data-style="standard">Classic OSM</button>
             <button type="button" id="styleNeonBtn" class="seg-btn" data-style="neon">Neon Night</button>
+            <button type="button" id="styleSatelliteBtn" class="seg-btn" data-style="satellite">Satellite</button>
+            <button type="button" id="styleHybridBtn" class="seg-btn" data-style="hybrid">Hybrid</button>
           </div>
           <button type="button" id="recenterBtn" class="ghost-btn" disabled title="Recenter map on selected location">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -239,6 +241,7 @@
       <!-- Active Slippy Map Viewport -->
       <div id="mapViewport" class="map-viewport hidden" tabindex="0" aria-label="Interactive OpenStreetMap canvas">
         <div id="tileLayer" class="tile-layer"></div>
+        <div id="overlayTileLayer" class="tile-layer overlay-tile-layer hidden" aria-hidden="true"></div>
 
         <!-- Target Marker -->
         <div id="mapMarker" class="map-marker hidden" aria-hidden="true">
@@ -289,10 +292,10 @@
           Cursor: <span id="cursorCoordsText">—</span>
         </div>
 
-        <!-- Bottom-Right Mandatory OSM Attribution Credit Overlay -->
-        <div class="map-overlay osm-credit-overlay" role="contentinfo" aria-label="OpenStreetMap attribution">
-          <span class="osm-credit-badge">OSM</span>
-          <span>
+        <!-- Bottom-Right Mandatory Map Attribution Credit Overlay -->
+        <div class="map-overlay osm-credit-overlay" role="contentinfo" aria-label="Map data attribution">
+          <span id="mapCreditBadge" class="osm-credit-badge">OSM</span>
+          <span id="mapCreditText">
             Map data &amp; tiles &copy;
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
           </span>

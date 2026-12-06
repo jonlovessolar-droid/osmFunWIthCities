@@ -34,9 +34,10 @@
     scope: "world", // "world" | "us"
     cities: [],
     favorites: [],
-    bubblesVisible: true,
+    bubblesVisible: false,
     selectedCityId: null,
     inputMode: "unified", // "unified" | "coords"
+    mapStyle: "standard", // "standard" | "neon" | "satellite" | "hybrid"
     mapActive: false,
     isCssFullscreen: false,
     target: null, // { title, shortLabel, localName, country, subtitle, lat, lon, zoom, population, rank, scope, osmId }
@@ -87,6 +88,7 @@
     mapPlaceholder: document.getElementById("mapPlaceholder"),
     mapViewport: document.getElementById("mapViewport"),
     tileLayer: document.getElementById("tileLayer"),
+    overlayTileLayer: document.getElementById("overlayTileLayer"),
     mapMarker: document.getElementById("mapMarker"),
     markerLabel: document.getElementById("markerLabel"),
     overlayRankBadge: document.getElementById("overlayRankBadge"),
@@ -98,10 +100,14 @@
     overlayPopWrap: document.getElementById("overlayPopWrap"),
     overlayPop: document.getElementById("overlayPop"),
     cursorCoordsText: document.getElementById("cursorCoordsText"),
+    mapCreditBadge: document.getElementById("mapCreditBadge"),
+    mapCreditText: document.getElementById("mapCreditText"),
     openInOsmLink: document.getElementById("openInOsmLink"),
 
     styleStandardBtn: document.getElementById("styleStandardBtn"),
     styleNeonBtn: document.getElementById("styleNeonBtn"),
+    styleSatelliteBtn: document.getElementById("styleSatelliteBtn"),
+    styleHybridBtn: document.getElementById("styleHybridBtn"),
     recenterBtn: document.getElementById("recenterBtn"),
     fullscreenBtn: document.getElementById("fullscreenBtn"),
     fullscreenBtnText: document.getElementById("fullscreenBtnText"),
@@ -167,9 +173,10 @@
   // Custom Slippy OSM Tile Map Engine (zero external JS CDN)
   // ------------------------------------------------------------------------
   class OsmSlippyMap {
-    constructor(viewportEl, tileLayerEl, markerEl) {
+    constructor(viewportEl, tileLayerEl, overlayTileLayerEl, markerEl) {
       this.viewport = viewportEl;
       this.tileLayer = tileLayerEl;
+      this.overlayTileLayer = overlayTileLayerEl;
       this.marker = markerEl;
 
       this.lat = 35.682194;
@@ -179,7 +186,11 @@
       this.maxZoom = 18;
       this.pin = null;
 
+      this.baseLayer = "osm"; // "osm" | "satellite"
+      this.showHybridOverlay = false;
+
       this.tiles = new Map(); // key -> <img>
+      this.overlayTiles = new Map(); // key -> <img>
       this.isDragging = false;
       this.dragStart = null;
 
@@ -251,6 +262,79 @@
       this.render();
     }
 
+    setLayerMode(mode) {
+      const nextBase = mode === "satellite" || mode === "hybrid" ? "satellite" : "osm";
+      const nextOverlay = mode === "hybrid";
+
+      if (this.baseLayer !== nextBase) {
+        this.baseLayer = nextBase;
+        for (const img of this.tiles.values()) {
+          img.remove();
+        }
+        this.tiles.clear();
+      }
+
+      this.showHybridOverlay = nextOverlay;
+      if (this.overlayTileLayer) {
+        this.overlayTileLayer.classList.toggle("hidden", !nextOverlay);
+      }
+      if (!nextOverlay) {
+        for (const img of this.overlayTiles.values()) {
+          img.remove();
+        }
+        this.overlayTiles.clear();
+      }
+
+      this.render();
+    }
+
+    _tileUrlFor(layer, z, wrappedX, ty) {
+      if (layer === "satellite") {
+        return `/api/tiles/satellite/${z}/${wrappedX}/${ty}.jpg`;
+      }
+      if (layer === "hybrid_labels") {
+        return `/api/tiles/hybrid_labels/${z}/${wrappedX}/${ty}.png`;
+      }
+      return `/api/tiles/${z}/${wrappedX}/${ty}.png`;
+    }
+
+    _syncTileGrid(layerName, containerEl, tileMap, z, numTiles, center, width, height, bounds) {
+      const neededKeys = new Set();
+
+      for (let tx = bounds.minTileX; tx <= bounds.maxTileX; tx++) {
+        const wrappedX = ((tx % numTiles) + numTiles) % numTiles;
+        for (let ty = bounds.minTileY; ty <= bounds.maxTileY; ty++) {
+          const key = `${layerName}/${z}/${tx}/${ty}`;
+          neededKeys.add(key);
+
+          const screenX = Math.round(tx * 256 - center.x + width / 2);
+          const screenY = Math.round(ty * 256 - center.y + height / 2);
+
+          let img = tileMap.get(key);
+          if (!img) {
+            img = document.createElement("img");
+            img.className = "map-tile";
+            img.alt = "";
+            img.decoding = "async";
+            img.draggable = false;
+            img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+            img.addEventListener("error", () => img.classList.add("tile-error"), { once: true });
+            img.src = this._tileUrlFor(layerName, z, wrappedX, ty);
+            containerEl.appendChild(img);
+            tileMap.set(key, img);
+          }
+          img.style.transform = `translate3d(${screenX}px, ${screenY}px, 0)`;
+        }
+      }
+
+      for (const [key, img] of tileMap.entries()) {
+        if (!neededKeys.has(key)) {
+          img.remove();
+          tileMap.delete(key);
+        }
+      }
+    }
+
     render() {
       const width = this.viewport.clientWidth;
       const height = this.viewport.clientHeight;
@@ -260,44 +344,27 @@
       const numTiles = Math.pow(2, z);
       const center = OsmSlippyMap.project(this.lat, this.lon, z);
 
-      const minTileX = Math.floor((center.x - width / 2) / 256) - 1;
-      const maxTileX = Math.floor((center.x + width / 2) / 256) + 1;
-      const minTileY = Math.max(0, Math.floor((center.y - height / 2) / 256) - 1);
-      const maxTileY = Math.min(numTiles - 1, Math.floor((center.y + height / 2) / 256) + 1);
+      const bounds = {
+        minTileX: Math.floor((center.x - width / 2) / 256) - 1,
+        maxTileX: Math.floor((center.x + width / 2) / 256) + 1,
+        minTileY: Math.max(0, Math.floor((center.y - height / 2) / 256) - 1),
+        maxTileY: Math.min(numTiles - 1, Math.floor((center.y + height / 2) / 256) + 1),
+      };
 
-      const neededKeys = new Set();
+      this._syncTileGrid(this.baseLayer, this.tileLayer, this.tiles, z, numTiles, center, width, height, bounds);
 
-      for (let tx = minTileX; tx <= maxTileX; tx++) {
-        const wrappedX = ((tx % numTiles) + numTiles) % numTiles;
-        for (let ty = minTileY; ty <= maxTileY; ty++) {
-          const key = `${z}/${tx}/${ty}`;
-          neededKeys.add(key);
-
-          const screenX = Math.round(tx * 256 - center.x + width / 2);
-          const screenY = Math.round(ty * 256 - center.y + height / 2);
-
-          let img = this.tiles.get(key);
-          if (!img) {
-            img = document.createElement("img");
-            img.className = "map-tile";
-            img.alt = "";
-            img.decoding = "async";
-            img.draggable = false;
-            img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
-            img.src = `/api/tiles/${z}/${wrappedX}/${ty}.png`;
-            this.tileLayer.appendChild(img);
-            this.tiles.set(key, img);
-          }
-          img.style.transform = `translate3d(${screenX}px, ${screenY}px, 0)`;
-        }
-      }
-
-      // Remove out-of-view or stale-zoom tiles
-      for (const [key, img] of this.tiles.entries()) {
-        if (!neededKeys.has(key)) {
-          img.remove();
-          this.tiles.delete(key);
-        }
+      if (this.showHybridOverlay && this.overlayTileLayer) {
+        this._syncTileGrid(
+          "hybrid_labels",
+          this.overlayTileLayer,
+          this.overlayTiles,
+          z,
+          numTiles,
+          center,
+          width,
+          height,
+          bounds
+        );
       }
 
       // Position target marker
@@ -415,7 +482,12 @@
     }
   }
 
-  const mapEngine = new OsmSlippyMap(els.mapViewport, els.tileLayer, els.mapMarker);
+  const mapEngine = new OsmSlippyMap(
+    els.mapViewport,
+    els.tileLayer,
+    els.overlayTileLayer,
+    els.mapMarker
+  );
 
   // ------------------------------------------------------------------------
   // Circle-Packing Layout for Colorful City Bubble Cluster
@@ -669,7 +741,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // Show / Hide Bubble Links Toggle (defaults to Show)
+  // Show / Hide Bubble Links Toggle (defaults to Hide)
   // ------------------------------------------------------------------------
   function setBubblesVisible(visible) {
     state.bubblesVisible = Boolean(visible);
@@ -1475,17 +1547,48 @@
   els.exportFavoritesBtn.addEventListener("click", exportFavoritesCsv);
   els.clearFavoritesBtn.addEventListener("click", clearAllFavorites);
 
-  els.styleStandardBtn.addEventListener("click", () => {
-    els.mapViewport.classList.remove("style-neon");
-    els.styleStandardBtn.classList.add("active");
-    els.styleNeonBtn.classList.remove("active");
-  });
+  function setMapStyle(mode) {
+    const allowed = new Set(["standard", "neon", "satellite", "hybrid"]);
+    const nextMode = allowed.has(mode) ? mode : "standard";
+    state.mapStyle = nextMode;
 
-  els.styleNeonBtn.addEventListener("click", () => {
-    els.mapViewport.classList.add("style-neon");
-    els.styleNeonBtn.classList.add("active");
-    els.styleStandardBtn.classList.remove("active");
-  });
+    els.mapViewport.classList.toggle("style-neon", nextMode === "neon");
+    els.styleStandardBtn.classList.toggle("active", nextMode === "standard");
+    els.styleNeonBtn.classList.toggle("active", nextMode === "neon");
+    if (els.styleSatelliteBtn) {
+      els.styleSatelliteBtn.classList.toggle("active", nextMode === "satellite");
+    }
+    if (els.styleHybridBtn) {
+      els.styleHybridBtn.classList.toggle("active", nextMode === "hybrid");
+    }
+
+    if (els.mapCreditBadge && els.mapCreditText) {
+      if (nextMode === "satellite") {
+        els.mapCreditBadge.textContent = "SAT";
+        els.mapCreditText.innerHTML =
+          'Imagery &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Maxar, Earthstar Geographics';
+      } else if (nextMode === "hybrid") {
+        els.mapCreditBadge.textContent = "HYB";
+        els.mapCreditText.innerHTML =
+          'Imagery &amp; labels &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Maxar, Earthstar Geographics';
+      } else {
+        els.mapCreditBadge.textContent = "OSM";
+        els.mapCreditText.innerHTML =
+          'Map data &amp; tiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>';
+      }
+    }
+
+    mapEngine.setLayerMode(nextMode);
+  }
+
+  els.styleStandardBtn.addEventListener("click", () => setMapStyle("standard"));
+  els.styleNeonBtn.addEventListener("click", () => setMapStyle("neon"));
+  if (els.styleSatelliteBtn) {
+    els.styleSatelliteBtn.addEventListener("click", () => setMapStyle("satellite"));
+  }
+  if (els.styleHybridBtn) {
+    els.styleHybridBtn.addEventListener("click", () => setMapStyle("hybrid"));
+  }
 
   els.recenterBtn.addEventListener("click", () => {
     if (!state.target) return;
@@ -1511,8 +1614,8 @@
     }, 100);
   });
 
-  // Boot: default bubbles visible, restore saved favorites from localStorage & load top 25 cities
-  setBubblesVisible(true);
+  // Boot: default bubbles hidden, restore saved favorites from localStorage & load top 25 cities
+  setBubblesVisible(false);
   loadFavoritesFromStorage();
   renderFavorites();
   loadCities(25, false);

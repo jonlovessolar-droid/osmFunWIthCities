@@ -32,6 +32,33 @@ OVERPASS_ENDPOINTS = (
 NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search"
 NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse"
 OSM_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+ESRI_SATELLITE_TILE_URL = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+)
+ESRI_HYBRID_LABELS_TILE_URL = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+)
+
+TILE_LAYERS: dict[str, dict[str, Any]] = {
+    "osm": {
+        "url": OSM_TILE_URL,
+        "ext": "png",
+        "content_type": "image/png",
+        "max_zoom": 19,
+    },
+    "satellite": {
+        "url": ESRI_SATELLITE_TILE_URL,
+        "ext": "jpg",
+        "content_type": "image/jpeg",
+        "max_zoom": 18,
+    },
+    "hybrid_labels": {
+        "url": ESRI_HYBRID_LABELS_TILE_URL,
+        "ext": "png",
+        "content_type": "image/png",
+        "max_zoom": 18,
+    },
+}
 
 # Verified OpenStreetMap place=city node IDs for the world's most populated cities.
 # Queried live in a single request via OpenStreetMap Core API v0.6 (/api/0.6/nodes.json)
@@ -166,7 +193,7 @@ out body;
 """.strip()
 
 CITIES_CACHE_TTL_SECONDS = 24 * 60 * 60  # 24 hours
-TILE_MEMORY_CACHE_MAX = 256
+TILE_MEMORY_CACHE_MAX = 512
 
 
 @dataclass(frozen=True)
@@ -291,7 +318,7 @@ class OSMClient:
         self._session = requests.Session()
         self._session.headers.update({"User-Agent": USER_AGENT})
         self._tile_lock = threading.Lock()
-        self._tile_mem: OrderedDict[tuple[int, int, int], bytes] = OrderedDict()
+        self._tile_mem: OrderedDict[tuple[str, int, int, int], bytes] = OrderedDict()
         self._cities_lock = threading.Lock()
         self._nominatim_lock = threading.Lock()
         self._last_nominatim_ts = 0.0
@@ -742,23 +769,36 @@ class OSMClient:
         return 12
 
     # ------------------------------------------------------------------
-    # Map Tiles (tile.openstreetmap.org with local cache)
+    # Map Tiles (OSM Standard + Esri World Imagery / Hybrid Labels with local cache)
     # ------------------------------------------------------------------
-    def get_tile(self, z: int, x: int, y: int) -> bytes | None:
-        if z < 0 or z > 19:
+    @staticmethod
+    def get_tile_content_type(layer: str = "osm") -> str | None:
+        cfg = TILE_LAYERS.get(layer)
+        return str(cfg["content_type"]) if cfg else None
+
+    def get_tile(self, z: int, x: int, y: int, layer: str = "osm") -> bytes | None:
+        cfg = TILE_LAYERS.get(layer)
+        if cfg is None:
+            return None
+        if z < 0 or z > int(cfg["max_zoom"]):
             return None
         max_tile = 1 << z
         if x < 0 or x >= max_tile or y < 0 or y >= max_tile:
             return None
 
-        key = (z, x, y)
+        key = (layer, z, x, y)
         with self._tile_lock:
             cached = self._tile_mem.get(key)
             if cached is not None:
                 self._tile_mem.move_to_end(key)
                 return cached
 
-        tile_path = self.tiles_dir / str(z) / str(x) / f"{y}.png"
+        ext = str(cfg["ext"])
+        if layer == "osm":
+            tile_path = self.tiles_dir / str(z) / str(x) / f"{y}.{ext}"
+        else:
+            tile_path = self.tiles_dir / layer / str(z) / str(x) / f"{y}.{ext}"
+
         if tile_path.exists():
             try:
                 data = tile_path.read_bytes()
@@ -768,7 +808,7 @@ class OSMClient:
             except OSError:
                 pass
 
-        url = OSM_TILE_URL.format(z=z, x=x, y=y)
+        url = str(cfg["url"]).format(z=z, x=x, y=y)
         try:
             resp = self._session.get(url, timeout=12)
             if resp.status_code != 200 or not resp.content:
@@ -786,7 +826,7 @@ class OSMClient:
         self._remember_tile(key, data)
         return data
 
-    def _remember_tile(self, key: tuple[int, int, int], data: bytes) -> None:
+    def _remember_tile(self, key: tuple[str, int, int, int], data: bytes) -> None:
         with self._tile_lock:
             self._tile_mem[key] = data
             self._tile_mem.move_to_end(key)

@@ -1012,7 +1012,12 @@ body {
   transition: filter 0.25s ease;
 }
 
-.map-viewport.style-neon .tile-layer {
+.overlay-tile-layer {
+  pointer-events: none;
+  z-index: 2;
+}
+
+.map-viewport.style-neon .tile-layer:not(.overlay-tile-layer) {
   filter: invert(100%) hue-rotate(185deg) brightness(92%) contrast(106%) saturate(135%);
 }
 
@@ -1031,6 +1036,10 @@ body {
 
 .map-tile.loaded {
   opacity: 1;
+}
+
+.map-tile.tile-error {
+  display: none;
 }
 
 /* Marker */

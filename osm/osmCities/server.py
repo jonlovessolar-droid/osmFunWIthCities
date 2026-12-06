@@ -14,10 +14,11 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from . import __app_name__, __version__
-from .osm_client import OSMClient
+from .osm_client import OSMClient, TILE_LAYERS
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 TILE_PATH_RE = re.compile(r"^/api/tiles/(\d+)/(\d+)/(\d+)\.png$")
+LAYER_TILE_PATH_RE = re.compile(r"^/api/tiles/([a-z_]+)/(\d+)/(\d+)/(\d+)\.(?:png|jpg|jpeg)$")
 
 
 class OsmCitiesServer(ThreadingHTTPServer):
@@ -143,10 +144,30 @@ class OsmCitiesHandler(BaseHTTPRequestHandler):
             )
             return
 
+        layer_tile_match = LAYER_TILE_PATH_RE.match(path)
+        if layer_tile_match:
+            layer, z_raw, x_raw, y_raw = layer_tile_match.groups()
+            if layer not in TILE_LAYERS:
+                self.send_error(HTTPStatus.NOT_FOUND, "Unknown map tile layer")
+                return
+            z, x, y = int(z_raw), int(x_raw), int(y_raw)
+            tile_bytes = self.server.osm_client.get_tile(z, x, y, layer=layer)
+            if tile_bytes is None:
+                self.send_error(HTTPStatus.BAD_GATEWAY, f"Unable to fetch {layer} tile")
+                return
+            content_type = self.server.osm_client.get_tile_content_type(layer) or "image/png"
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(tile_bytes)))
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.end_headers()
+            self.wfile.write(tile_bytes)
+            return
+
         tile_match = TILE_PATH_RE.match(path)
         if tile_match:
             z, x, y = (int(g) for g in tile_match.groups())
-            tile_bytes = self.server.osm_client.get_tile(z, x, y)
+            tile_bytes = self.server.osm_client.get_tile(z, x, y, layer="osm")
             if tile_bytes is None:
                 self.send_error(HTTPStatus.BAD_GATEWAY, "Unable to fetch OpenStreetMap tile")
                 return

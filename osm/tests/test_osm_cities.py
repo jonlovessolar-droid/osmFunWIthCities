@@ -135,11 +135,14 @@ class TestServer(unittest.TestCase):
             self.assertIn('id="cityDropdownSelect"', html)
             self.assertIn('id="toggleBubblesBtn"', html)
             self.assertIn('role="switch"', html)
-            self.assertIn('aria-checked="true"', html)
-            self.assertIn('id="bubbleStageWrap"', html)
+            self.assertIn('aria-checked="false"', html)
+            self.assertIn('id="bubbleStageWrap" class="bubble-stage-wrap hidden"', html)
             self.assertIn('id="btnTop100"', html)
             self.assertIn('id="btnTop200"', html)
             self.assertIn('class="seg-btn active" data-limit="25" id="btnTop25"', html)
+            self.assertIn('id="styleSatelliteBtn"', html)
+            self.assertIn('id="styleHybridBtn"', html)
+            self.assertIn('id="overlayTileLayer"', html)
 
         with urlopen(f"http://127.0.0.1:{self.port}/static/app.js") as resp:
             js = resp.read().decode("utf-8")
@@ -148,6 +151,7 @@ class TestServer(unittest.TestCase):
             self.assertIn("getCitiesSortedByPopulationDesc", js)
             self.assertIn("renderCityDropdown", js)
             self.assertIn("setBubblesVisible", js)
+            self.assertIn("setMapStyle", js)
 
         health = self._get_json("/api/health")
         self.assertEqual(health["app"], "osmCities")
@@ -195,6 +199,42 @@ class TestServer(unittest.TestCase):
         with urlopen(f"http://127.0.0.1:{self.port}/api/tiles/1/0/0.png") as resp:
             self.assertEqual(resp.read(), fake_png)
         self.assertEqual(self.client._session.get.call_count, 1)
+
+    def test_satellite_and_hybrid_tile_proxy_and_cache(self) -> None:
+        fake_jpg = b"\xff\xd8\xff\xe0fake-satellite-jpg"
+        fake_labels_png = b"\x89PNG\r\n\x1a\nfake-labels"
+
+        def fake_get(url: str, timeout: int = 12) -> MagicMock:
+            if "World_Imagery" in url:
+                return MagicMock(status_code=200, content=fake_jpg)
+            if "World_Boundaries_and_Places" in url:
+                return MagicMock(status_code=200, content=fake_labels_png)
+            return MagicMock(status_code=404, content=b"")
+
+        self.client._session.get = MagicMock(side_effect=fake_get)  # type: ignore[method-assign]
+
+        with urlopen(f"http://127.0.0.1:{self.port}/api/tiles/satellite/3/2/1.jpg") as resp:
+            self.assertEqual(resp.headers.get("Content-Type"), "image/jpeg")
+            self.assertEqual(resp.read(), fake_jpg)
+        # Esri uses {z}/{y}/{x} order -> /tile/3/1/2
+        self.assertIn("/tile/3/1/2", self.client._session.get.call_args_list[0].args[0])
+
+        # Second satellite request hits cache
+        with urlopen(f"http://127.0.0.1:{self.port}/api/tiles/satellite/3/2/1.jpg") as resp:
+            self.assertEqual(resp.read(), fake_jpg)
+        self.assertEqual(self.client._session.get.call_count, 1)
+
+        # Hybrid labels overlay uses separate layer & PNG content type
+        with urlopen(f"http://127.0.0.1:{self.port}/api/tiles/hybrid_labels/3/2/1.png") as resp:
+            self.assertEqual(resp.headers.get("Content-Type"), "image/png")
+            self.assertEqual(resp.read(), fake_labels_png)
+        self.assertIn("/tile/3/1/2", self.client._session.get.call_args_list[1].args[0])
+        self.assertEqual(self.client._session.get.call_count, 2)
+
+        # Unknown tile layer should return 404
+        with self.assertRaises(HTTPError) as ctx:
+            urlopen(f"http://127.0.0.1:{self.port}/api/tiles/bogus_layer/1/0/0.png")
+        self.assertEqual(ctx.exception.code, 404)
 
     def test_path_traversal_blocked(self) -> None:
         with self.assertRaises(HTTPError) as ctx:
