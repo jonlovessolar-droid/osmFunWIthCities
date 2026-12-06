@@ -14,6 +14,20 @@ Or run as a module with custom options:
 python3 -m osmCities --port 8050 --no-browser
 ```
 
+## Tests
+
+From the `osm` directory:
+
+```bash
+./run_tests.sh
+```
+
+Or run with `pytest`:
+
+```bash
+./run_tests.sh --pytest
+```
+
 ## Features
 
 - **Direct OpenStreetMap APIs**: Fetches live major populated city nodes via OpenStreetMap Core API v0.6 (`api.openstreetmap.org`, with Overpass API fallback), searches locations and reverse-geocodes coordinates via Nominatim API, and renders map tiles from `tile.openstreetmap.org` (cached locally in `.cache/`).
