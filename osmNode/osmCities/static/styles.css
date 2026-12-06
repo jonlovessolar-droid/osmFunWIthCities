@@ -561,6 +561,177 @@ body {
   height: 15px;
 }
 
+/* City Dropdown Bar (Above Bubbles) */
+.city-dropdown-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(3, 10, 24, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.bubbles-panel.bubbles-collapsed .city-dropdown-bar {
+  margin-bottom: 0;
+}
+
+/* Show / Hide Bubble Links Toggle Switch */
+.bubble-toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(6, 17, 38, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--neon-ice);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.bubble-toggle-switch:hover,
+.bubble-toggle-switch:focus-visible {
+  outline: none;
+  border-color: var(--neon-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.28);
+}
+
+.bubble-toggle-switch.is-on {
+  border-color: rgba(0, 229, 255, 0.48);
+  background: rgba(0, 184, 255, 0.12);
+}
+
+.bubble-toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(15, 34, 68, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bubble-toggle-switch.is-on .bubble-toggle-track {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.45), rgba(29, 123, 255, 0.72));
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.42);
+}
+
+.bubble-toggle-thumb {
+  position: absolute;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bubble-toggle-switch.is-on .bubble-toggle-thumb {
+  transform: translateX(16px);
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.9);
+}
+
+.bubble-toggle-state {
+  min-width: 34px;
+  text-align: left;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.bubble-toggle-switch.is-on .bubble-toggle-state {
+  color: var(--neon-cyan);
+}
+
+.city-dropdown-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--neon-ice);
+  cursor: pointer;
+}
+
+.city-dropdown-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(0, 184, 255, 0.14);
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  color: var(--neon-cyan);
+  font-variant-numeric: tabular-nums;
+}
+
+.city-dropdown-select-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+}
+
+.city-dropdown-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(4, 13, 32, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 9px 38px 9px 13px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.city-dropdown-select:hover:not(:disabled) {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+}
+
+.city-dropdown-select:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18), 0 0 18px rgba(0, 184, 255, 0.24);
+}
+
+.city-dropdown-select:disabled {
+  opacity: 0.58;
+  cursor: wait;
+}
+
+.city-dropdown-select option {
+  background-color: #061229;
+  color: #e6f4ff;
+}
+
+.city-dropdown-chevron {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--neon-cyan);
+  pointer-events: none;
+}
+
 .bubble-stage-wrap {
   position: relative;
   min-height: 430px;
@@ -1342,6 +1513,11 @@ body {
 
   .go-btn {
     padding: 13px 20px;
+  }
+
+  .city-dropdown-select-wrap {
+    flex-basis: 100%;
+    max-width: none;
   }
 
   .map-viewport {

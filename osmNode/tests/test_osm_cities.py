@@ -66,6 +66,36 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(cities[1].name, "Tokyo")
         self.assertEqual(cities[1].rank, 2)
 
+    def test_merge_with_fallback_reaches_200_sorted(self) -> None:
+        partial_live = {
+            "scope": "world",
+            "source": "live_osm_api",
+            "source_label": "OpenStreetMap API v0.6 (Live)",
+            "cities": [
+                {
+                    "osm_id": 25107185,
+                    "name": "Shanghai",
+                    "local_name": "上海市",
+                    "country": "China",
+                    "population": 24870895,
+                    "lat": 31.232344,
+                    "lon": 121.469102,
+                    "rank": 1,
+                }
+            ],
+        }
+        merged_world = OSMClient._merge_with_fallback(partial_live, scope="world")
+        self.assertEqual(len(merged_world["cities"]), 200)
+        pops = [c["population"] for c in merged_world["cities"]]
+        self.assertEqual(pops, sorted(pops, reverse=True))
+        self.assertEqual(merged_world["cities"][0]["rank"], 1)
+        self.assertEqual(merged_world["cities"][-1]["rank"], 200)
+
+        merged_us = OSMClient._merge_with_fallback({"scope": "us", "cities": []}, scope="us")
+        self.assertEqual(len(merged_us["cities"]), 200)
+        us_pops = [c["population"] for c in merged_us["cities"]]
+        self.assertEqual(us_pops, sorted(us_pops, reverse=True))
+
 
 class TestServer(unittest.TestCase):
     def setUp(self) -> None:
@@ -96,42 +126,55 @@ class TestServer(unittest.TestCase):
         with urlopen(f"http://127.0.0.1:{self.port}/") as resp:
             html = resp.read().decode("utf-8")
             self.assertIn("osmCities", html)
+            self.assertIn("osmCities- Python Version - 1.1", html)
             self.assertIn("OpenStreetMap contributors", html)
             self.assertIn('id="mapFavoriteBtn"', html)
             self.assertIn('id="showFavoritesLink"', html)
             self.assertIn('id="favoritesSection"', html)
             self.assertIn('id="exportFavoritesBtn"', html)
+            self.assertIn('id="cityDropdownSelect"', html)
+            self.assertIn('id="toggleBubblesBtn"', html)
+            self.assertIn('role="switch"', html)
+            self.assertIn('aria-checked="true"', html)
+            self.assertIn('id="bubbleStageWrap"', html)
+            self.assertIn('id="btnTop100"', html)
+            self.assertIn('id="btnTop200"', html)
+            self.assertIn('class="seg-btn active" data-limit="25" id="btnTop25"', html)
 
         with urlopen(f"http://127.0.0.1:{self.port}/static/app.js") as resp:
             js = resp.read().decode("utf-8")
             self.assertIn("localStorage", js)
             self.assertIn("exportFavoritesCsv", js)
+            self.assertIn("getCitiesSortedByPopulationDesc", js)
+            self.assertIn("renderCityDropdown", js)
+            self.assertIn("setBubblesVisible", js)
 
         health = self._get_json("/api/health")
         self.assertEqual(health["app"], "osmCities")
         self.assertEqual(health["status"], "ok")
 
-    def test_cities_limit_25_and_50_world_and_us(self) -> None:
-        c25 = self._get_json("/api/cities?limit=25&scope=world")
-        self.assertEqual(c25["scope"], "world")
-        self.assertEqual(c25["count"], 25)
-        self.assertEqual(c25["cities"][0]["rank"], 1)
+    def test_cities_limit_25_50_100_200_world_and_us(self) -> None:
+        # Default limit should be 25
+        default_world = self._get_json("/api/cities")
+        self.assertEqual(default_world["scope"], "world")
+        self.assertEqual(default_world["count"], 25)
+        self.assertEqual(default_world["cities"][0]["rank"], 1)
 
-        c50 = self._get_json("/api/cities?limit=50&scope=world")
-        self.assertEqual(c50["scope"], "world")
-        self.assertEqual(c50["count"], 50)
-        self.assertGreaterEqual(c50["cities"][0]["population"], c50["cities"][-1]["population"])
+        for limit in (25, 50, 100, 200):
+            world = self._get_json(f"/api/cities?limit={limit}&scope=world")
+            self.assertEqual(world["scope"], "world")
+            self.assertEqual(world["count"], limit)
+            self.assertEqual(world["cities"][0]["rank"], 1)
+            self.assertEqual(world["cities"][-1]["rank"], limit)
+            self.assertGreaterEqual(world["cities"][0]["population"], world["cities"][-1]["population"])
 
-        us25 = self._get_json("/api/cities?limit=25&scope=us")
-        self.assertEqual(us25["scope"], "us")
-        self.assertEqual(us25["count"], 25)
-        self.assertEqual(us25["cities"][0]["name"], "New York")
-        self.assertIn("USA", us25["cities"][0]["country"])
-
-        us50 = self._get_json("/api/cities?limit=50&scope=us")
-        self.assertEqual(us50["scope"], "us")
-        self.assertEqual(us50["count"], 50)
-        self.assertGreaterEqual(us50["cities"][0]["population"], us50["cities"][-1]["population"])
+            us = self._get_json(f"/api/cities?limit={limit}&scope=us")
+            self.assertEqual(us["scope"], "us")
+            self.assertEqual(us["count"], limit)
+            self.assertEqual(us["cities"][0]["name"], "New York")
+            self.assertIn("USA", us["cities"][0]["country"])
+            self.assertEqual(us["cities"][-1]["rank"], limit)
+            self.assertGreaterEqual(us["cities"][0]["population"], us["cities"][-1]["population"])
 
     def test_search_coordinates(self) -> None:
         res = self._get_json("/api/search?q=40.7128,%20-74.0060")

@@ -95,13 +95,13 @@ class OsmCitiesHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/cities":
-            limit_raw = (params.get("limit") or ["50"])[0]
+            limit_raw = (params.get("limit") or ["25"])[0]
             scope_raw = (params.get("scope") or ["world"])[0].strip().lower()
             refresh_raw = (params.get("refresh") or ["0"])[0]
             try:
                 limit = int(limit_raw)
             except ValueError:
-                limit = 50
+                limit = 25
             scope = "us" if scope_raw in ("us", "usa", "united_states", "united-states") else "world"
             force_refresh = refresh_raw.lower() in ("1", "true", "yes")
             payload = self.server.osm_client.get_top_cities(

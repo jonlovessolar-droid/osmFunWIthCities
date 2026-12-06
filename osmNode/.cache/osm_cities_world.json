@@ -1,9 +1,9 @@
 {
   "scope": "world",
   "source": "live_osm_api",
-  "source_label": "OpenStreetMap API v0.6 (Live)",
+  "source_label": "OpenStreetMap API v0.6 (Live) + Snapshot",
   "endpoint": "https://api.openstreetmap.org/api/0.6/nodes.json",
-  "fetched_at": 1796498695.442206,
+  "fetched_at": 1796543443.178408,
   "cities": [
     {
       "osm_id": 778910398,
@@ -166,6 +166,26 @@
       "rank": 16
     },
     {
+      "osm_id": 900100051,
+      "name": "Hangzhou",
+      "local_name": "杭州市",
+      "country": "China",
+      "population": 11936010,
+      "lat": 30.248963,
+      "lon": 120.205234,
+      "rank": 17
+    },
+    {
+      "osm_id": 900100052,
+      "name": "Xi'an",
+      "local_name": "西安市",
+      "country": "China",
+      "population": 11904805,
+      "lat": 34.341574,
+      "lon": 108.93977,
+      "rank": 18
+    },
+    {
       "osm_id": 30674098,
       "name": "São Paulo",
       "local_name": "São Paulo",
@@ -173,7 +193,7 @@
       "population": 11451999,
       "lat": -23.550651,
       "lon": -46.633382,
-      "rank": 17
+      "rank": 19
     },
     {
       "osm_id": 1886594378,
@@ -183,7 +203,7 @@
       "population": 11126285,
       "lat": 31.565682,
       "lon": 74.314183,
-      "rank": 18
+      "rank": 20
     },
     {
       "osm_id": 3401391999,
@@ -193,7 +213,17 @@
       "population": 10839725,
       "lat": 12.976794,
       "lon": 77.590082,
-      "rank": 19
+      "rank": 21
+    },
+    {
+      "osm_id": 900100053,
+      "name": "Suzhou",
+      "local_name": "苏州市",
+      "country": "China",
+      "population": 10721700,
+      "lat": 31.298974,
+      "lon": 120.585294,
+      "rank": 22
     },
     {
       "osm_id": 29939632,
@@ -203,7 +233,7 @@
       "population": 10467629,
       "lat": -6.175405,
       "lon": 106.827168,
-      "rank": 20
+      "rank": 23
     },
     {
       "osm_id": 27565124,
@@ -213,7 +243,7 @@
       "population": 10404112,
       "lat": 6.455057,
       "lon": 3.394179,
-      "rank": 21
+      "rank": 24
     },
     {
       "osm_id": 734098547,
@@ -223,7 +253,17 @@
       "population": 10343462,
       "lat": 29.565673,
       "lon": 106.547919,
-      "rank": 22
+      "rank": 25
+    },
+    {
+      "osm_id": 900100054,
+      "name": "Zhengzhou",
+      "local_name": "郑州市",
+      "country": "China",
+      "population": 10136000,
+      "lat": 34.746611,
+      "lon": 113.625328,
+      "rank": 26
     },
     {
       "osm_id": 4289361265,
@@ -233,7 +273,7 @@
       "population": 9989369,
       "lat": -12.045981,
       "lon": -77.030591,
-      "rank": 23
+      "rank": 27
     },
     {
       "osm_id": 25960293,
@@ -243,7 +283,7 @@
       "population": 9930000,
       "lat": 35.689252,
       "lon": 51.3896,
-      "rank": 24
+      "rank": 28
     },
     {
       "osm_id": 1912365631,
@@ -253,7 +293,17 @@
       "population": 9635445,
       "lat": 37.566679,
       "lon": 126.978291,
-      "rank": 25
+      "rank": 29
+    },
+    {
+      "osm_id": 900100056,
+      "name": "Nanjing",
+      "local_name": "南京市",
+      "country": "China",
+      "population": 9314685,
+      "lat": 32.060255,
+      "lon": 118.796877,
+      "rank": 30
     },
     {
       "osm_id": 62270270,
@@ -263,7 +313,7 @@
       "population": 9209944,
       "lat": 19.43263,
       "lon": -99.133178,
-      "rank": 26
+      "rank": 31
     },
     {
       "osm_id": 271613766,
@@ -273,7 +323,17 @@
       "population": 9120350,
       "lat": 30.044388,
       "lon": 31.235726,
-      "rank": 27
+      "rank": 32
+    },
+    {
+      "osm_id": 900100057,
+      "name": "Shenyang",
+      "local_name": "沈阳市",
+      "country": "China",
+      "population": 9070093,
+      "lat": 41.805698,
+      "lon": 123.431472,
+      "rank": 33
     },
     {
       "osm_id": 107775,
@@ -283,7 +343,7 @@
       "population": 8908083,
       "lat": 51.507446,
       "lon": -0.127765,
-      "rank": 28
+      "rank": 34
     },
     {
       "osm_id": 61785451,
@@ -293,7 +353,7 @@
       "population": 8804190,
       "lat": 40.712728,
       "lon": -74.006015,
-      "rank": 29
+      "rank": 35
     },
     {
       "osm_id": 74132064,
@@ -303,7 +363,7 @@
       "population": 8685607,
       "lat": 21.028333,
       "lon": 105.854041,
-      "rank": 30
+      "rank": 36
     },
     {
       "osm_id": 5113294541,
@@ -313,7 +373,7 @@
       "population": 8254100,
       "lat": 23.018357,
       "lon": 113.745233,
-      "rank": 31
+      "rank": 37
     },
     {
       "osm_id": 671806634,
@@ -323,7 +383,7 @@
       "population": 8181047,
       "lat": 4.653382,
       "lon": -74.083633,
-      "rank": 32
+      "rank": 38
     },
     {
       "osm_id": 1046100133,
@@ -333,7 +393,17 @@
       "population": 7567409,
       "lat": 5.320357,
       "lon": -4.016107,
-      "rank": 33
+      "rank": 39
+    },
+    {
+      "osm_id": 24330691,
+      "name": "Hong Kong",
+      "local_name": "香港 Hong Kong",
+      "country": "China",
+      "population": 7534200,
+      "lat": 22.281833,
+      "lon": 114.158283,
+      "rank": 40
     },
     {
       "osm_id": 21034458,
@@ -343,7 +413,27 @@
       "population": 7216040,
       "lat": 33.30617,
       "lon": 44.387221,
-      "rank": 34
+      "rank": 41
+    },
+    {
+      "osm_id": 900100060,
+      "name": "Qingdao",
+      "local_name": "青岛市",
+      "country": "China",
+      "population": 7172451,
+      "lat": 36.067108,
+      "lon": 120.382609,
+      "rank": 42
+    },
+    {
+      "osm_id": 900100062,
+      "name": "Changsha",
+      "local_name": "长沙市",
+      "country": "China",
+      "population": 7044118,
+      "lat": 28.228209,
+      "lon": 112.938814,
+      "rank": 43
     },
     {
       "osm_id": 10029899747,
@@ -353,7 +443,17 @@
       "population": 6936534,
       "lat": 21.209489,
       "lon": 72.831706,
-      "rank": 35
+      "rank": 44
+    },
+    {
+      "osm_id": 900100063,
+      "name": "Jinan",
+      "local_name": "济南市",
+      "country": "China",
+      "population": 6814000,
+      "lat": 36.651216,
+      "lon": 117.12009,
+      "rank": 45
     },
     {
       "osm_id": 245640543,
@@ -363,7 +463,17 @@
       "population": 6809970,
       "lat": 17.360589,
       "lon": 78.474061,
-      "rank": 36
+      "rank": 46
+    },
+    {
+      "osm_id": 900100064,
+      "name": "Harbin",
+      "local_name": "哈尔滨市",
+      "country": "China",
+      "population": 6360991,
+      "lat": 45.803775,
+      "lon": 126.534967,
+      "rank": 47
     },
     {
       "osm_id": 245711197,
@@ -373,7 +483,7 @@
       "population": 6352254,
       "lat": 23.021537,
       "lon": 72.580057,
-      "rank": 37
+      "rank": 48
     },
     {
       "osm_id": 27565076,
@@ -383,7 +493,17 @@
       "population": 6287000,
       "lat": 9.035812,
       "lon": 38.752432,
-      "rank": 38
+      "rank": 49
+    },
+    {
+      "osm_id": 900100065,
+      "name": "Kunming",
+      "local_name": "昆明市",
+      "country": "China",
+      "population": 6250000,
+      "lat": 24.880095,
+      "lon": 102.832891,
+      "rank": 50
     },
     {
       "osm_id": 34582422,
@@ -393,7 +513,7 @@
       "population": 6211223,
       "lat": -22.911014,
       "lon": -43.209373,
-      "rank": 39
+      "rank": 51
     },
     {
       "osm_id": 50016356,
@@ -403,7 +523,27 @@
       "population": 6139087,
       "lat": -33.4377,
       "lon": -70.651067,
-      "rank": 40
+      "rank": 52
+    },
+    {
+      "osm_id": 900100067,
+      "name": "Johannesburg",
+      "local_name": "Johannesburg",
+      "country": "South Africa",
+      "population": 5926668,
+      "lat": -26.204103,
+      "lon": 28.047305,
+      "rank": 53
+    },
+    {
+      "osm_id": 900100068,
+      "name": "Dalian",
+      "local_name": "大连市",
+      "country": "China",
+      "population": 5902000,
+      "lat": 38.914003,
+      "lon": 121.614682,
+      "rank": 54
     },
     {
       "osm_id": 25869410,
@@ -413,7 +553,7 @@
       "population": 5864049,
       "lat": 39.920776,
       "lon": 32.85405,
-      "rank": 41
+      "rank": 55
     },
     {
       "osm_id": 27490597,
@@ -423,7 +563,7 @@
       "population": 5652922,
       "lat": 59.938732,
       "lon": 30.316229,
-      "rank": 42
+      "rank": 56
     },
     {
       "osm_id": 531668011,
@@ -433,7 +573,7 @@
       "population": 5535002,
       "lat": 1.289918,
       "lon": 103.851907,
-      "rank": 43
+      "rank": 57
     },
     {
       "osm_id": 1628207792,
@@ -443,7 +583,7 @@
       "population": 5527948,
       "lat": 13.752494,
       "lon": 100.493509,
-      "rank": 44
+      "rank": 58
     },
     {
       "osm_id": 27565027,
@@ -453,7 +593,17 @@
       "population": 5383728,
       "lat": -6.816084,
       "lon": 39.280358,
-      "rank": 45
+      "rank": 59
+    },
+    {
+      "osm_id": 245659605,
+      "name": "Alexandria",
+      "local_name": "الإسكندرية",
+      "country": "Egypt",
+      "population": 5381000,
+      "lat": 31.199004,
+      "lon": 29.894378,
+      "rank": 60
     },
     {
       "osm_id": 315358390,
@@ -463,7 +613,7 @@
       "population": 5188286,
       "lat": 24.638916,
       "lon": 46.71601,
-      "rank": 46
+      "rank": 61
     },
     {
       "osm_id": 27564941,
@@ -473,7 +623,17 @@
       "population": 5172900,
       "lat": -8.82727,
       "lon": 13.243951,
-      "rank": 47
+      "rank": 62
+    },
+    {
+      "osm_id": 900100069,
+      "name": "Xiamen",
+      "local_name": "厦门市",
+      "country": "China",
+      "population": 5163970,
+      "lat": 24.479834,
+      "lon": 118.089425,
+      "rank": 63
     },
     {
       "osm_id": 26576175,
@@ -483,7 +643,27 @@
       "population": 5160512,
       "lat": 16.796713,
       "lon": 96.160992,
-      "rank": 48
+      "rank": 64
+    },
+    {
+      "osm_id": 900100070,
+      "name": "Hefei",
+      "local_name": "合肥市",
+      "country": "China",
+      "population": 5118199,
+      "lat": 31.820586,
+      "lon": 117.227239,
+      "rank": 65
+    },
+    {
+      "osm_id": 900100072,
+      "name": "Nairobi",
+      "local_name": "Nairobi",
+      "country": "Kenya",
+      "population": 4922192,
+      "lat": -1.286389,
+      "lon": 36.817223,
+      "rank": 66
     },
     {
       "osm_id": 13766899,
@@ -493,7 +673,17 @@
       "population": 4698656,
       "lat": -33.869844,
       "lon": 151.208285,
-      "rank": 49
+      "rank": 67
+    },
+    {
+      "osm_id": 900100073,
+      "name": "Jeddah",
+      "local_name": "جدة",
+      "country": "Saudi Arabia",
+      "population": 4697000,
+      "lat": 21.543333,
+      "lon": 39.172779,
+      "rank": 68
     },
     {
       "osm_id": 3233393892,
@@ -503,7 +693,1317 @@
       "population": 4681087,
       "lat": 13.080091,
       "lon": 80.280798,
-      "rank": 50
+      "rank": 69
+    },
+    {
+      "osm_id": 900100075,
+      "name": "Cape Town",
+      "local_name": "Cape Town",
+      "country": "South Africa",
+      "population": 4618000,
+      "lat": -33.924869,
+      "lon": 18.424055,
+      "rank": 70
+    },
+    {
+      "osm_id": 900100074,
+      "name": "Kabul",
+      "local_name": "کابل",
+      "country": "Afghanistan",
+      "population": 4601789,
+      "lat": 34.555349,
+      "lon": 69.207486,
+      "rank": 71
+    },
+    {
+      "osm_id": 21579127,
+      "name": "Melbourne",
+      "local_name": "Melbourne",
+      "country": "Australia",
+      "population": 4585537,
+      "lat": -37.814245,
+      "lon": 144.963173,
+      "rank": 72
+    },
+    {
+      "osm_id": 900100076,
+      "name": "Changchun",
+      "local_name": "长春市",
+      "country": "China",
+      "population": 4557356,
+      "lat": 43.817072,
+      "lon": 125.323544,
+      "rank": 73
+    },
+    {
+      "osm_id": 245707150,
+      "name": "Kolkata",
+      "local_name": "Kolkata",
+      "country": "India",
+      "population": 4486679,
+      "lat": 22.572646,
+      "lon": 88.363895,
+      "rank": 74
+    },
+    {
+      "osm_id": 900100077,
+      "name": "Ningbo",
+      "local_name": "宁波市",
+      "country": "China",
+      "population": 4479635,
+      "lat": 29.868336,
+      "lon": 121.54399,
+      "rank": 75
+    },
+    {
+      "osm_id": 900100078,
+      "name": "Fuzhou",
+      "local_name": "福州市",
+      "country": "China",
+      "population": 4408076,
+      "lat": 26.074508,
+      "lon": 119.296494,
+      "rank": 76
+    },
+    {
+      "osm_id": 900100079,
+      "name": "Kano",
+      "local_name": "Kano",
+      "country": "Nigeria",
+      "population": 4348000,
+      "lat": 12.002179,
+      "lon": 8.591956,
+      "rank": 77
+    },
+    {
+      "osm_id": 900100082,
+      "name": "Shijiazhuang",
+      "local_name": "石家庄市",
+      "country": "China",
+      "population": 4303700,
+      "lat": 38.042763,
+      "lon": 114.51486,
+      "rank": 78
+    },
+    {
+      "osm_id": 900100081,
+      "name": "Taiyuan",
+      "local_name": "太原市",
+      "country": "China",
+      "population": 4303673,
+      "lat": 37.87059,
+      "lon": 112.548879,
+      "rank": 79
+    },
+    {
+      "osm_id": 900100083,
+      "name": "Wuxi",
+      "local_name": "无锡市",
+      "country": "China",
+      "population": 4240000,
+      "lat": 31.491169,
+      "lon": 120.31191,
+      "rank": 80
+    },
+    {
+      "osm_id": 900100084,
+      "name": "Nanning",
+      "local_name": "南宁市",
+      "country": "China",
+      "population": 4208000,
+      "lat": 22.817002,
+      "lon": 108.366543,
+      "rank": 81
+    },
+    {
+      "osm_id": 900100085,
+      "name": "Nanchang",
+      "local_name": "南昌市",
+      "country": "China",
+      "population": 4107967,
+      "lat": 28.682892,
+      "lon": 115.858198,
+      "rank": 82
+    },
+    {
+      "osm_id": 900100086,
+      "name": "New Taipei",
+      "local_name": "新北市",
+      "country": "Taiwan",
+      "population": 4030954,
+      "lat": 25.016983,
+      "lon": 121.462787,
+      "rank": 83
+    },
+    {
+      "osm_id": 900100087,
+      "name": "Guiyang",
+      "local_name": "贵阳市",
+      "country": "China",
+      "population": 4021275,
+      "lat": 26.647661,
+      "lon": 106.630153,
+      "rank": 84
+    },
+    {
+      "osm_id": 900100088,
+      "name": "Chattogram",
+      "local_name": "চট্টগ্রাম",
+      "country": "Bangladesh",
+      "population": 3920222,
+      "lat": 22.356851,
+      "lon": 91.783182,
+      "rank": 85
+    },
+    {
+      "osm_id": 900100089,
+      "name": "Ibadan",
+      "local_name": "Ibadan",
+      "country": "Nigeria",
+      "population": 3875000,
+      "lat": 7.377536,
+      "lon": 3.94704,
+      "rank": 86
+    },
+    {
+      "osm_id": 1738808199,
+      "name": "Los Angeles",
+      "local_name": "Los Angeles",
+      "country": "United States",
+      "population": 3863148,
+      "lat": 34.053692,
+      "lon": -118.242768,
+      "rank": 87
+    },
+    {
+      "osm_id": 900100090,
+      "name": "Ürümqi",
+      "local_name": "乌鲁木齐市",
+      "country": "China",
+      "population": 3842560,
+      "lat": 43.825592,
+      "lon": 87.616848,
+      "rank": 88
+    },
+    {
+      "osm_id": 900100091,
+      "name": "Yokohama",
+      "local_name": "横浜市",
+      "country": "Japan",
+      "population": 3777491,
+      "lat": 35.443708,
+      "lon": 139.638026,
+      "rank": 89
+    },
+    {
+      "osm_id": 900100092,
+      "name": "Pune",
+      "local_name": "पुणे",
+      "country": "India",
+      "population": 3760636,
+      "lat": 18.52043,
+      "lon": 73.856744,
+      "rank": 90
+    },
+    {
+      "osm_id": 900100093,
+      "name": "Berlin",
+      "local_name": "Berlin",
+      "country": "Germany",
+      "population": 3755251,
+      "lat": 52.520007,
+      "lon": 13.404954,
+      "rank": 91
+    },
+    {
+      "osm_id": 900100094,
+      "name": "Casablanca",
+      "local_name": "الدار البيضاء",
+      "country": "Morocco",
+      "population": 3752357,
+      "lat": 33.57311,
+      "lon": -7.589843,
+      "rank": 92
+    },
+    {
+      "osm_id": 900100095,
+      "name": "Faisalabad",
+      "local_name": "فیصل آباد",
+      "country": "Pakistan",
+      "population": 3691999,
+      "lat": 31.450366,
+      "lon": 73.13496,
+      "rank": 93
+    },
+    {
+      "osm_id": 900100097,
+      "name": "Kampala",
+      "local_name": "Kampala",
+      "country": "Uganda",
+      "population": 3652000,
+      "lat": 0.347596,
+      "lon": 32.58252,
+      "rank": 94
+    },
+    {
+      "osm_id": 900100096,
+      "name": "Dubai",
+      "local_name": "دبي",
+      "country": "United Arab Emirates",
+      "population": 3637000,
+      "lat": 25.204849,
+      "lon": 55.270783,
+      "rank": 95
+    },
+    {
+      "osm_id": 900100098,
+      "name": "Dakar",
+      "local_name": "Dakar",
+      "country": "Senegal",
+      "population": 3520000,
+      "lat": 14.716677,
+      "lon": -17.467686,
+      "rank": 96
+    },
+    {
+      "osm_id": 900100099,
+      "name": "Busan",
+      "local_name": "부산광역시",
+      "country": "South Korea",
+      "population": 3349016,
+      "lat": 35.179554,
+      "lon": 129.075642,
+      "rank": 97
+    },
+    {
+      "osm_id": 900100187,
+      "name": "Kumasi",
+      "local_name": "Kumasi",
+      "country": "Ghana",
+      "population": 3348000,
+      "lat": 6.688481,
+      "lon": -1.624429,
+      "rank": 98
+    },
+    {
+      "osm_id": 900100100,
+      "name": "Madrid",
+      "local_name": "Madrid",
+      "country": "Spain",
+      "population": 3332035,
+      "lat": 40.416775,
+      "lon": -3.70379,
+      "rank": 99
+    },
+    {
+      "osm_id": 900100101,
+      "name": "Mashhad",
+      "local_name": "مشهد",
+      "country": "Iran",
+      "population": 3312090,
+      "lat": 36.260462,
+      "lon": 59.616755,
+      "rank": 100
+    },
+    {
+      "osm_id": 900100102,
+      "name": "Abuja",
+      "local_name": "Abuja",
+      "country": "Nigeria",
+      "population": 3278000,
+      "lat": 9.076479,
+      "lon": 7.398574,
+      "rank": 101
+    },
+    {
+      "osm_id": 900100103,
+      "name": "Pyongyang",
+      "local_name": "평양직할시",
+      "country": "North Korea",
+      "population": 3255288,
+      "lat": 39.039219,
+      "lon": 125.762524,
+      "rank": 102
+    },
+    {
+      "osm_id": 900100104,
+      "name": "Jaipur",
+      "local_name": "जयपुर",
+      "country": "India",
+      "population": 3210000,
+      "lat": 26.912434,
+      "lon": 75.787271,
+      "rank": 103
+    },
+    {
+      "osm_id": 900100105,
+      "name": "Durban",
+      "local_name": "Durban",
+      "country": "South Africa",
+      "population": 3199000,
+      "lat": -29.85868,
+      "lon": 31.02184,
+      "rank": 104
+    },
+    {
+      "osm_id": 81590481,
+      "name": "Buenos Aires",
+      "local_name": "Buenos Aires",
+      "country": "Argentina",
+      "population": 3121707,
+      "lat": -34.609558,
+      "lon": -58.38879,
+      "rank": 105
+    },
+    {
+      "osm_id": 900100107,
+      "name": "Lanzhou",
+      "local_name": "兰州市",
+      "country": "China",
+      "population": 3042863,
+      "lat": 36.061089,
+      "lon": 103.834303,
+      "rank": 106
+    },
+    {
+      "osm_id": 900100108,
+      "name": "Tashkent",
+      "local_name": "Toshkent",
+      "country": "Uzbekistan",
+      "population": 3040800,
+      "lat": 41.299496,
+      "lon": 69.240073,
+      "rank": 107
+    },
+    {
+      "osm_id": 900100109,
+      "name": "Brasília",
+      "local_name": "Brasília",
+      "country": "Brazil",
+      "population": 3015268,
+      "lat": -15.793889,
+      "lon": -47.882778,
+      "rank": 108
+    },
+    {
+      "osm_id": 900100111,
+      "name": "Incheon",
+      "local_name": "인천광역시",
+      "country": "South Korea",
+      "population": 2997410,
+      "lat": 37.456256,
+      "lon": 126.705206,
+      "rank": 109
+    },
+    {
+      "osm_id": 900100110,
+      "name": "İzmir",
+      "local_name": "İzmir",
+      "country": "Turkey",
+      "population": 2997000,
+      "lat": 38.423734,
+      "lon": 27.142826,
+      "rank": 110
+    },
+    {
+      "osm_id": 900100112,
+      "name": "Quezon City",
+      "local_name": "Quezon City",
+      "country": "Philippines",
+      "population": 2960048,
+      "lat": 14.676041,
+      "lon": 121.0437,
+      "rank": 111
+    },
+    {
+      "osm_id": 900100113,
+      "name": "Kyiv",
+      "local_name": "Київ",
+      "country": "Ukraine",
+      "population": 2952301,
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "rank": 112
+    },
+    {
+      "osm_id": 900100116,
+      "name": "Algiers",
+      "local_name": "الجزائر",
+      "country": "Algeria",
+      "population": 2916000,
+      "lat": 36.753768,
+      "lon": 3.058756,
+      "rank": 113
+    },
+    {
+      "osm_id": 900100114,
+      "name": "Surabaya",
+      "local_name": "Surabaya",
+      "country": "Indonesia",
+      "population": 2893698,
+      "lat": -7.257472,
+      "lon": 112.752088,
+      "rank": 114
+    },
+    {
+      "osm_id": 900100122,
+      "name": "Taichung",
+      "local_name": "臺中市",
+      "country": "Taiwan",
+      "population": 2820787,
+      "lat": 24.147736,
+      "lon": 120.673648,
+      "rank": 115
+    },
+    {
+      "osm_id": 900100115,
+      "name": "Lucknow",
+      "local_name": "लखनऊ",
+      "country": "India",
+      "population": 2817105,
+      "lat": 26.846694,
+      "lon": 80.946166,
+      "rank": 116
+    },
+    {
+      "osm_id": 900100118,
+      "name": "Toronto",
+      "local_name": "Toronto",
+      "country": "Canada",
+      "population": 2794356,
+      "lat": 43.653226,
+      "lon": -79.383184,
+      "rank": 117
+    },
+    {
+      "osm_id": 900100126,
+      "name": "Douala",
+      "local_name": "Douala",
+      "country": "Cameroon",
+      "population": 2768400,
+      "lat": 4.051056,
+      "lon": 9.767869,
+      "rank": 118
+    },
+    {
+      "osm_id": 900100117,
+      "name": "Kanpur",
+      "local_name": "कानपुर",
+      "country": "India",
+      "population": 2767031,
+      "lat": 26.449923,
+      "lon": 80.331874,
+      "rank": 119
+    },
+    {
+      "osm_id": 900100127,
+      "name": "Yaoundé",
+      "local_name": "Yaoundé",
+      "country": "Cameroon",
+      "population": 2765600,
+      "lat": 3.848033,
+      "lon": 11.502075,
+      "rank": 120
+    },
+    {
+      "osm_id": 900100119,
+      "name": "Rome",
+      "local_name": "Roma",
+      "country": "Italy",
+      "population": 2755309,
+      "lat": 41.902784,
+      "lon": 12.496366,
+      "rank": 121
+    },
+    {
+      "osm_id": 900100120,
+      "name": "Osaka",
+      "local_name": "大阪市",
+      "country": "Japan",
+      "population": 2752412,
+      "lat": 34.693738,
+      "lon": 135.502165,
+      "rank": 122
+    },
+    {
+      "osm_id": 900100121,
+      "name": "Chicago",
+      "local_name": "Chicago",
+      "country": "United States",
+      "population": 2746388,
+      "lat": 41.878114,
+      "lon": -87.629798,
+      "rank": 123
+    },
+    {
+      "osm_id": 900100123,
+      "name": "Kaohsiung",
+      "local_name": "高雄市",
+      "country": "Taiwan",
+      "population": 2737941,
+      "lat": 22.627278,
+      "lon": 120.301435,
+      "rank": 124
+    },
+    {
+      "osm_id": 900100124,
+      "name": "Guayaquil",
+      "local_name": "Guayaquil",
+      "country": "Ecuador",
+      "population": 2723665,
+      "lat": -2.189413,
+      "lon": -79.889066,
+      "rank": 125
+    },
+    {
+      "osm_id": 900100183,
+      "name": "Bamako",
+      "local_name": "Bamako",
+      "country": "Mali",
+      "population": 2713000,
+      "lat": 12.639232,
+      "lon": -8.002889,
+      "rank": 126
+    },
+    {
+      "osm_id": 900100125,
+      "name": "Fortaleza",
+      "local_name": "Fortaleza",
+      "country": "Brazil",
+      "population": 2703391,
+      "lat": -3.731862,
+      "lon": -38.52667,
+      "rank": 127
+    },
+    {
+      "osm_id": 900100150,
+      "name": "Khartoum",
+      "local_name": "الخرطوم",
+      "country": "Sudan",
+      "population": 2682431,
+      "lat": 15.500654,
+      "lon": 32.559899,
+      "rank": 128
+    },
+    {
+      "osm_id": 900100128,
+      "name": "Salvador",
+      "local_name": "Salvador",
+      "country": "Brazil",
+      "population": 2675656,
+      "lat": -12.977749,
+      "lon": -38.50163,
+      "rank": 129
+    },
+    {
+      "osm_id": 900100190,
+      "name": "Mbuji-Mayi",
+      "local_name": "Mbuji-Mayi",
+      "country": "DR Congo",
+      "population": 2643000,
+      "lat": -6.136029,
+      "lon": 23.589795,
+      "rank": 130
+    },
+    {
+      "osm_id": 900100185,
+      "name": "Mogadishu",
+      "local_name": "Muqdisho",
+      "country": "Somalia",
+      "population": 2587183,
+      "lat": 2.046934,
+      "lon": 45.318162,
+      "rank": 131
+    },
+    {
+      "osm_id": 900100189,
+      "name": "Lubumbashi",
+      "local_name": "Lubumbashi",
+      "country": "DR Congo",
+      "population": 2584000,
+      "lat": -11.687603,
+      "lon": 27.502617,
+      "rank": 132
+    },
+    {
+      "osm_id": 900100141,
+      "name": "Brisbane",
+      "local_name": "Brisbane",
+      "country": "Australia",
+      "population": 2560720,
+      "lat": -27.469771,
+      "lon": 153.025124,
+      "rank": 133
+    },
+    {
+      "osm_id": 900100135,
+      "name": "Accra",
+      "local_name": "Accra",
+      "country": "Ghana",
+      "population": 2557000,
+      "lat": 5.603717,
+      "lon": -0.186964,
+      "rank": 134
+    },
+    {
+      "osm_id": 900100148,
+      "name": "Sanaa",
+      "local_name": "صنعاء",
+      "country": "Yemen",
+      "population": 2545000,
+      "lat": 15.369445,
+      "lon": 44.191007,
+      "rank": 135
+    },
+    {
+      "osm_id": 900100130,
+      "name": "Belo Horizonte",
+      "local_name": "Belo Horizonte",
+      "country": "Brazil",
+      "population": 2530701,
+      "lat": -19.916681,
+      "lon": -43.934493,
+      "rank": 136
+    },
+    {
+      "osm_id": 900100131,
+      "name": "Medellín",
+      "local_name": "Medellín",
+      "country": "Colombia",
+      "population": 2529403,
+      "lat": 6.244203,
+      "lon": -75.581212,
+      "rank": 137
+    },
+    {
+      "osm_id": 900100145,
+      "name": "Gujranwala",
+      "local_name": "گوجرانوالہ",
+      "country": "Pakistan",
+      "population": 2511118,
+      "lat": 32.187692,
+      "lon": 74.194453,
+      "rank": 138
+    },
+    {
+      "osm_id": 900100132,
+      "name": "Bandung",
+      "local_name": "Bandung",
+      "country": "Indonesia",
+      "population": 2510103,
+      "lat": -6.917464,
+      "lon": 107.619123,
+      "rank": 139
+    },
+    {
+      "osm_id": 900100178,
+      "name": "Damascus",
+      "local_name": "دمشق",
+      "country": "Syria",
+      "population": 2503000,
+      "lat": 33.513807,
+      "lon": 36.276528,
+      "rank": 140
+    },
+    {
+      "osm_id": 900100134,
+      "name": "Medan",
+      "local_name": "Medan",
+      "country": "Indonesia",
+      "population": 2494512,
+      "lat": 3.595196,
+      "lon": 98.672223,
+      "rank": 141
+    },
+    {
+      "osm_id": 900100192,
+      "name": "Pretoria",
+      "local_name": "Pretoria",
+      "country": "South Africa",
+      "population": 2472612,
+      "lat": -25.747868,
+      "lon": 28.229271,
+      "rank": 142
+    },
+    {
+      "osm_id": 900100184,
+      "name": "Ouagadougou",
+      "local_name": "Ouagadougou",
+      "country": "Burkina Faso",
+      "population": 2415266,
+      "lat": 12.371428,
+      "lon": -1.51966,
+      "rank": 143
+    },
+    {
+      "osm_id": 900100137,
+      "name": "Nagpur",
+      "local_name": "नागपूर",
+      "country": "India",
+      "population": 2405665,
+      "lat": 21.1458,
+      "lon": 79.088155,
+      "rank": 144
+    },
+    {
+      "osm_id": 900100249,
+      "name": "Mecca",
+      "local_name": "مكة",
+      "country": "Saudi Arabia",
+      "population": 2385509,
+      "lat": 21.389082,
+      "lon": 39.857912,
+      "rank": 145
+    },
+    {
+      "osm_id": 900100138,
+      "name": "Daegu",
+      "local_name": "대구광역시",
+      "country": "South Korea",
+      "population": 2374960,
+      "lat": 35.871435,
+      "lon": 128.601445,
+      "rank": 146
+    },
+    {
+      "osm_id": 900100136,
+      "name": "Baku",
+      "local_name": "Bakı",
+      "country": "Azerbaijan",
+      "population": 2336600,
+      "lat": 40.409262,
+      "lon": 49.867092,
+      "rank": 147
+    },
+    {
+      "osm_id": 900100139,
+      "name": "Nagoya",
+      "local_name": "名古屋市",
+      "country": "Japan",
+      "population": 2332176,
+      "lat": 35.181446,
+      "lon": 136.906398,
+      "rank": 148
+    },
+    {
+      "osm_id": 900100140,
+      "name": "Houston",
+      "local_name": "Houston",
+      "country": "United States",
+      "population": 2304580,
+      "lat": 29.760427,
+      "lon": -95.369803,
+      "rank": 149
+    },
+    {
+      "osm_id": 900100142,
+      "name": "Phnom Penh",
+      "local_name": "ភ្នំពេញ",
+      "country": "Cambodia",
+      "population": 2281951,
+      "lat": 11.556374,
+      "lon": 104.92821,
+      "rank": 150
+    },
+    {
+      "osm_id": 900100153,
+      "name": "Manaus",
+      "local_name": "Manaus",
+      "country": "Brazil",
+      "population": 2255903,
+      "lat": -3.119028,
+      "lon": -60.021731,
+      "rank": 151
+    },
+    {
+      "osm_id": 900100144,
+      "name": "Rawalpindi",
+      "local_name": "راولپنڈی",
+      "country": "Pakistan",
+      "population": 2237000,
+      "lat": 33.565111,
+      "lon": 73.016914,
+      "rank": 152
+    },
+    {
+      "osm_id": 900100147,
+      "name": "Almaty",
+      "local_name": "Алматы",
+      "country": "Kazakhstan",
+      "population": 2228675,
+      "lat": 43.222015,
+      "lon": 76.851248,
+      "rank": 153
+    },
+    {
+      "osm_id": 900100143,
+      "name": "Cali",
+      "local_name": "Cali",
+      "country": "Colombia",
+      "population": 2227642,
+      "lat": 3.451647,
+      "lon": -76.531985,
+      "rank": 154
+    },
+    {
+      "osm_id": 900100146,
+      "name": "Multan",
+      "local_name": "ملتان",
+      "country": "Pakistan",
+      "population": 2215381,
+      "lat": 30.157458,
+      "lon": 71.524915,
+      "rank": 155
+    },
+    {
+      "osm_id": 900100180,
+      "name": "Lusaka",
+      "local_name": "Lusaka",
+      "country": "Zambia",
+      "population": 2204059,
+      "lat": -15.387526,
+      "lon": 28.322817,
+      "rank": 156
+    },
+    {
+      "osm_id": 900100154,
+      "name": "Perth",
+      "local_name": "Perth",
+      "country": "Australia",
+      "population": 2192229,
+      "lat": -31.950527,
+      "lon": 115.860457,
+      "rank": 157
+    },
+    {
+      "osm_id": 900100155,
+      "name": "Bursa",
+      "local_name": "Bursa",
+      "country": "Turkey",
+      "population": 2161990,
+      "lat": 40.188528,
+      "lon": 29.060964,
+      "rank": 158
+    },
+    {
+      "osm_id": 900100179,
+      "name": "Amman",
+      "local_name": "عمّان",
+      "country": "Jordan",
+      "population": 2155000,
+      "lat": 31.945367,
+      "lon": 35.928372,
+      "rank": 159
+    },
+    {
+      "osm_id": 900100151,
+      "name": "Havana",
+      "local_name": "La Habana",
+      "country": "Cuba",
+      "population": 2137847,
+      "lat": 23.113592,
+      "lon": -82.366596,
+      "rank": 160
+    },
+    {
+      "osm_id": 900100152,
+      "name": "Paris",
+      "local_name": "Paris",
+      "country": "France",
+      "population": 2102650,
+      "lat": 48.856614,
+      "lon": 2.352222,
+      "rank": 161
+    },
+    {
+      "osm_id": 900100177,
+      "name": "Aleppo",
+      "local_name": "حلب",
+      "country": "Syria",
+      "population": 2098000,
+      "lat": 36.202105,
+      "lon": 37.13426,
+      "rank": 162
+    },
+    {
+      "osm_id": 900100157,
+      "name": "Caracas",
+      "local_name": "Caracas",
+      "country": "Venezuela",
+      "population": 2089012,
+      "lat": 10.480594,
+      "lon": -66.903606,
+      "rank": 163
+    },
+    {
+      "osm_id": 900100274,
+      "name": "Haiphong",
+      "local_name": "Hải Phòng",
+      "country": "Vietnam",
+      "population": 2028514,
+      "lat": 20.844912,
+      "lon": 106.688084,
+      "rank": 164
+    },
+    {
+      "osm_id": 900100158,
+      "name": "Quito",
+      "local_name": "Quito",
+      "country": "Ecuador",
+      "population": 2011388,
+      "lat": -0.180653,
+      "lon": -78.467838,
+      "rank": 165
+    },
+    {
+      "osm_id": 900100159,
+      "name": "Vienna",
+      "local_name": "Wien",
+      "country": "Austria",
+      "population": 2005760,
+      "lat": 48.208174,
+      "lon": 16.373819,
+      "rank": 166
+    },
+    {
+      "osm_id": 900100156,
+      "name": "Minsk",
+      "local_name": "Мінск",
+      "country": "Belarus",
+      "population": 1995471,
+      "lat": 53.900601,
+      "lon": 27.558972,
+      "rank": 167
+    },
+    {
+      "osm_id": 900100160,
+      "name": "Indore",
+      "local_name": "इन्दौर",
+      "country": "India",
+      "population": 1994397,
+      "lat": 22.719569,
+      "lon": 75.857726,
+      "rank": 168
+    },
+    {
+      "osm_id": 900100163,
+      "name": "Kuala Lumpur",
+      "local_name": "Kuala Lumpur",
+      "country": "Malaysia",
+      "population": 1982112,
+      "lat": 3.139003,
+      "lon": 101.686855,
+      "rank": 169
+    },
+    {
+      "osm_id": 900100161,
+      "name": "Sapporo",
+      "local_name": "札幌市",
+      "country": "Japan",
+      "population": 1973395,
+      "lat": 43.061771,
+      "lon": 141.354451,
+      "rank": 170
+    },
+    {
+      "osm_id": 900100165,
+      "name": "Peshawar",
+      "local_name": "پشاور",
+      "country": "Pakistan",
+      "population": 1970042,
+      "lat": 34.015137,
+      "lon": 71.524915,
+      "rank": 171
+    },
+    {
+      "osm_id": 900100164,
+      "name": "Curitiba",
+      "local_name": "Curitiba",
+      "country": "Brazil",
+      "population": 1963726,
+      "lat": -25.428954,
+      "lon": -49.267137,
+      "rank": 172
+    },
+    {
+      "osm_id": 900100162,
+      "name": "Isfahan",
+      "local_name": "اصفهان",
+      "country": "Iran",
+      "population": 1961260,
+      "lat": 32.653897,
+      "lon": 51.665966,
+      "rank": 173
+    },
+    {
+      "osm_id": 900100166,
+      "name": "Tijuana",
+      "local_name": "Tijuana",
+      "country": "Mexico",
+      "population": 1922523,
+      "lat": 32.514947,
+      "lon": -117.038247,
+      "rank": 174
+    },
+    {
+      "osm_id": 900100167,
+      "name": "Hamburg",
+      "local_name": "Hamburg",
+      "country": "Germany",
+      "population": 1892122,
+      "lat": 53.551085,
+      "lon": 9.993682,
+      "rank": 175
+    },
+    {
+      "osm_id": 900100168,
+      "name": "Warsaw",
+      "local_name": "Warszawa",
+      "country": "Poland",
+      "population": 1861975,
+      "lat": 52.229676,
+      "lon": 21.012229,
+      "rank": 176
+    },
+    {
+      "osm_id": 900100293,
+      "name": "Tainan",
+      "local_name": "臺南市",
+      "country": "Taiwan",
+      "population": 1859946,
+      "lat": 22.999728,
+      "lon": 120.227028,
+      "rank": 177
+    },
+    {
+      "osm_id": 900100182,
+      "name": "Harare",
+      "local_name": "Harare",
+      "country": "Zimbabwe",
+      "population": 1849600,
+      "lat": -17.825166,
+      "lon": 31.03351,
+      "rank": 178
+    },
+    {
+      "osm_id": 900100171,
+      "name": "Bhopal",
+      "local_name": "भोपाल",
+      "country": "India",
+      "population": 1798218,
+      "lat": 23.259933,
+      "lon": 77.412615,
+      "rank": 179
+    },
+    {
+      "osm_id": 900100173,
+      "name": "Davao City",
+      "local_name": "Davao",
+      "country": "Philippines",
+      "population": 1776949,
+      "lat": 7.190708,
+      "lon": 125.455341,
+      "rank": 180
+    },
+    {
+      "osm_id": 900100176,
+      "name": "Gaziantep",
+      "local_name": "Gaziantep",
+      "country": "Turkey",
+      "population": 1775904,
+      "lat": 37.06622,
+      "lon": 37.38332,
+      "rank": 181
+    },
+    {
+      "osm_id": 900100175,
+      "name": "Adana",
+      "local_name": "Adana",
+      "country": "Turkey",
+      "population": 1768860,
+      "lat": 37.0,
+      "lon": 35.321333,
+      "rank": 182
+    },
+    {
+      "osm_id": 900100174,
+      "name": "Montreal",
+      "local_name": "Montréal",
+      "country": "Canada",
+      "population": 1762949,
+      "lat": 45.501689,
+      "lon": -73.567256,
+      "rank": 183
+    },
+    {
+      "osm_id": 900100255,
+      "name": "Kigali",
+      "local_name": "Kigali",
+      "country": "Rwanda",
+      "population": 1745555,
+      "lat": -1.944073,
+      "lon": 30.061885,
+      "rank": 184
+    },
+    {
+      "osm_id": 900100172,
+      "name": "Visakhapatnam",
+      "local_name": "విశాఖపట్నం",
+      "country": "India",
+      "population": 1730320,
+      "lat": 17.686816,
+      "lon": 83.218482,
+      "rank": 185
+    },
+    {
+      "osm_id": 900100170,
+      "name": "Bucharest",
+      "local_name": "București",
+      "country": "Romania",
+      "population": 1716961,
+      "lat": 44.426767,
+      "lon": 26.102538,
+      "rank": 186
+    },
+    {
+      "osm_id": 900100212,
+      "name": "Palembang",
+      "local_name": "Palembang",
+      "country": "Indonesia",
+      "population": 1686073,
+      "lat": -2.976074,
+      "lon": 104.775431,
+      "rank": 187
+    },
+    {
+      "osm_id": 900100193,
+      "name": "Budapest",
+      "local_name": "Budapest",
+      "country": "Hungary",
+      "population": 1685342,
+      "lat": 47.497912,
+      "lon": 19.040235,
+      "rank": 188
+    },
+    {
+      "osm_id": 900100200,
+      "name": "Patna",
+      "local_name": "पटना",
+      "country": "India",
+      "population": 1684222,
+      "lat": 25.594095,
+      "lon": 85.137565,
+      "rank": 189
+    },
+    {
+      "osm_id": 900100253,
+      "name": "Mosul",
+      "local_name": "الموصل",
+      "country": "Iraq",
+      "population": 1683000,
+      "lat": 36.348929,
+      "lon": 43.157737,
+      "rank": 190
+    },
+    {
+      "osm_id": 900100195,
+      "name": "Phoenix",
+      "local_name": "Phoenix",
+      "country": "United States",
+      "population": 1675144,
+      "lat": 33.448377,
+      "lon": -112.074037,
+      "rank": 191
+    },
+    {
+      "osm_id": 900100201,
+      "name": "Vadodara",
+      "local_name": "વડોદરા",
+      "country": "India",
+      "population": 1670806,
+      "lat": 22.307159,
+      "lon": 73.181219,
+      "rank": 192
+    },
+    {
+      "osm_id": 900100199,
+      "name": "Recife",
+      "local_name": "Recife",
+      "country": "Brazil",
+      "population": 1661017,
+      "lat": -8.047562,
+      "lon": -34.876964,
+      "rank": 193
+    },
+    {
+      "osm_id": 900100188,
+      "name": "Conakry",
+      "local_name": "Conakry",
+      "country": "Guinea",
+      "population": 1660973,
+      "lat": 9.641185,
+      "lon": -13.578401,
+      "rank": 194
+    },
+    {
+      "osm_id": 900100194,
+      "name": "Barcelona",
+      "local_name": "Barcelona",
+      "country": "Spain",
+      "population": 1660122,
+      "lat": 41.387397,
+      "lon": 2.168568,
+      "rank": 195
+    },
+    {
+      "osm_id": 900100229,
+      "name": "Auckland",
+      "local_name": "Auckland",
+      "country": "New Zealand",
+      "population": 1657200,
+      "lat": -36.84846,
+      "lon": 174.763332,
+      "rank": 196
+    },
+    {
+      "osm_id": 900100211,
+      "name": "Semarang",
+      "local_name": "Semarang",
+      "country": "Indonesia",
+      "population": 1656564,
+      "lat": -6.966667,
+      "lon": 110.416664,
+      "rank": 197
+    },
+    {
+      "osm_id": 900100248,
+      "name": "Ulaanbaatar",
+      "local_name": "Улаанбаатар",
+      "country": "Mongolia",
+      "population": 1639172,
+      "lat": 47.886399,
+      "lon": 106.905744,
+      "rank": 198
+    },
+    {
+      "osm_id": 900100196,
+      "name": "Novosibirsk",
+      "local_name": "Новосибирск",
+      "country": "Russia",
+      "population": 1633595,
+      "lat": 55.008353,
+      "lon": 82.935733,
+      "rank": 199
+    },
+    {
+      "osm_id": 900100202,
+      "name": "Ludhiana",
+      "local_name": "ਲੁਧਿਆਣਾ",
+      "country": "India",
+      "population": 1618879,
+      "lat": 30.900965,
+      "lon": 75.857276,
+      "rank": 200
     }
   ]
 }

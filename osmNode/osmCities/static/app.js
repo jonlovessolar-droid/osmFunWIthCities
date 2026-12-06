@@ -30,10 +30,11 @@
   // State
   // ------------------------------------------------------------------------
   const state = {
-    limit: 50,
+    limit: 25,
     scope: "world", // "world" | "us"
     cities: [],
     favorites: [],
+    bubblesVisible: true,
     selectedCityId: null,
     inputMode: "unified", // "unified" | "coords"
     mapActive: false,
@@ -60,15 +61,23 @@
     searchStatus: document.getElementById("searchStatus"),
     searchResultsBar: document.getElementById("searchResultsBar"),
 
+    bubblesPanel: document.getElementById("bubblesPanel"),
     bubbleCountTitle: document.getElementById("bubbleCountTitle"),
     bubbleScopeTitle: document.getElementById("bubbleScopeTitle"),
     btnScopeWorld: document.getElementById("btnScopeWorld"),
     btnScopeUS: document.getElementById("btnScopeUS"),
     btnTop25: document.getElementById("btnTop25"),
     btnTop50: document.getElementById("btnTop50"),
+    btnTop100: document.getElementById("btnTop100"),
+    btnTop200: document.getElementById("btnTop200"),
     showFavoritesLink: document.getElementById("showFavoritesLink"),
     favoritesLinkCount: document.getElementById("favoritesLinkCount"),
+    toggleBubblesBtn: document.getElementById("toggleBubblesBtn"),
+    toggleBubblesBtnText: document.getElementById("toggleBubblesBtnText"),
     refreshCitiesBtn: document.getElementById("refreshCitiesBtn"),
+    cityDropdownSelect: document.getElementById("cityDropdownSelect"),
+    cityDropdownMeta: document.getElementById("cityDropdownMeta"),
+    bubbleStageWrap: document.getElementById("bubbleStageWrap"),
     bubbleLoading: document.getElementById("bubbleLoading"),
     bubbleStage: document.getElementById("bubbleStage"),
     bubbleTooltip: document.getElementById("bubbleTooltip"),
@@ -418,9 +427,31 @@
     const isCompact = containerWidth < 680;
     const minPop = cities[cities.length - 1].population || 1;
     const maxPop = cities[0].population || 1;
-    const minR = count <= 25 ? (isCompact ? 34 : 44) : isCompact ? 27 : 34;
-    const maxR = count <= 25 ? (isCompact ? 62 : 80) : isCompact ? 54 : 68;
-    const pad = 6;
+    let minR;
+    let maxR;
+    let pad;
+    let spiralStep;
+    if (count <= 25) {
+      minR = isCompact ? 34 : 44;
+      maxR = isCompact ? 62 : 80;
+      pad = 6;
+      spiralStep = 46;
+    } else if (count <= 50) {
+      minR = isCompact ? 27 : 34;
+      maxR = isCompact ? 54 : 68;
+      pad = 6;
+      spiralStep = 38;
+    } else if (count <= 100) {
+      minR = isCompact ? 22 : 27;
+      maxR = isCompact ? 46 : 58;
+      pad = 5;
+      spiralStep = 31;
+    } else {
+      minR = isCompact ? 17 : 21;
+      maxR = isCompact ? 40 : 52;
+      pad = 4;
+      spiralStep = 25;
+    }
 
     const nodes = cities.map((city, idx) => {
       const ratio =
@@ -433,7 +464,7 @@
       // Place initially along an elliptical phyllotaxis spiral (wider horizontally)
       const goldenAngle = 2.399963229728653;
       const angle = idx * goldenAngle;
-      const dist = idx === 0 ? 0 : Math.sqrt(idx) * (count <= 25 ? 46 : 38);
+      const dist = idx === 0 ? 0 : Math.sqrt(idx) * spiralStep;
       return {
         city,
         idx,
@@ -445,7 +476,7 @@
 
     // Iterative collision resolution + gentle elliptical gravity
     const aspectX = isCompact ? 1.05 : 1.85;
-    const iterations = 135;
+    const iterations = count > 100 ? 90 : count > 50 ? 110 : 135;
     for (let iter = 0; iter < iterations; iter++) {
       // Gentle pull toward center (elliptical so cluster fills wide panel harmoniously)
       const pull = 0.036;
@@ -515,6 +546,7 @@
   }
 
   function renderBubbles() {
+    if (!state.bubblesVisible) return;
     const stage = els.bubbleStage;
     const width = stage.clientWidth || 960;
     const { nodes, height } = computeBubbleLayout(state.cities, width);
@@ -545,8 +577,8 @@
       btn.style.setProperty("--bubble-border", palette.border);
       btn.style.setProperty("--bubble-glow", palette.glow);
 
-      const nameSize = Math.max(10, Math.min(15.5, r * 0.25));
-      const popSize = Math.max(9, Math.min(12, r * 0.19));
+      const nameSize = Math.max(8.5, Math.min(15.5, r * 0.27));
+      const popSize = Math.max(8.5, Math.min(12, r * 0.19));
 
       const nameEl = document.createElement("span");
       nameEl.className = "bubble-name";
@@ -637,6 +669,100 @@
   }
 
   // ------------------------------------------------------------------------
+  // Show / Hide Bubble Links Toggle (defaults to Show)
+  // ------------------------------------------------------------------------
+  function setBubblesVisible(visible) {
+    state.bubblesVisible = Boolean(visible);
+    const isVisible = state.bubblesVisible;
+
+    if (els.bubbleStageWrap) {
+      els.bubbleStageWrap.classList.toggle("hidden", !isVisible);
+    }
+    if (els.bubblesPanel) {
+      els.bubblesPanel.classList.toggle("bubbles-collapsed", !isVisible);
+    }
+    if (els.toggleBubblesBtn) {
+      els.toggleBubblesBtn.setAttribute("aria-checked", String(isVisible));
+      els.toggleBubblesBtn.classList.toggle("is-on", isVisible);
+      els.toggleBubblesBtn.title = isVisible
+        ? "Hide clickable bubble links"
+        : "Show clickable bubble links";
+    }
+    if (els.toggleBubblesBtnText) {
+      els.toggleBubblesBtnText.textContent = isVisible ? "Show" : "Hide";
+    }
+
+    if (!isVisible) {
+      hideTooltip();
+    } else if (state.cities.length) {
+      renderBubbles();
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Available Cities Dropdown (Sorted by Population Descending)
+  // ------------------------------------------------------------------------
+  function getCitiesSortedByPopulationDesc(cities) {
+    return [...(cities || [])].sort((a, b) => {
+      const popDiff = (Number(b.population) || 0) - (Number(a.population) || 0);
+      if (popDiff !== 0) return popDiff;
+      const rankDiff = (Number(a.rank) || Infinity) - (Number(b.rank) || Infinity);
+      if (rankDiff !== 0) return rankDiff;
+      return String(a.name || "").localeCompare(String(b.name || ""));
+    });
+  }
+
+  function syncCityDropdownSelection() {
+    if (!els.cityDropdownSelect) return;
+    const targetVal = state.selectedCityId != null ? String(state.selectedCityId) : "";
+    const hasMatch =
+      targetVal !== "" &&
+      Array.from(els.cityDropdownSelect.options).some((opt) => opt.value === targetVal);
+    els.cityDropdownSelect.value = hasMatch ? targetVal : "";
+  }
+
+  function renderCityDropdown() {
+    if (!els.cityDropdownSelect) return;
+    const sortedCities = getCitiesSortedByPopulationDesc(state.cities);
+    els.cityDropdownSelect.innerHTML = "";
+
+    if (!sortedCities.length) {
+      const emptyOpt = document.createElement("option");
+      emptyOpt.value = "";
+      emptyOpt.textContent = "No cities available";
+      els.cityDropdownSelect.appendChild(emptyOpt);
+      els.cityDropdownSelect.disabled = true;
+      if (els.cityDropdownMeta) {
+        els.cityDropdownMeta.textContent = "0 available • Pop high → low";
+      }
+      return;
+    }
+
+    const scopeLabel = state.scope === "us" ? "US" : "World";
+    const placeholderOpt = document.createElement("option");
+    placeholderOpt.value = "";
+    placeholderOpt.textContent = `Select a ${scopeLabel} city (${sortedCities.length} available, sorted by population ↓)…`;
+    els.cityDropdownSelect.appendChild(placeholderOpt);
+
+    const fragment = document.createDocumentFragment();
+    sortedCities.forEach((city, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(city.osm_id);
+      const countrySuffix = city.country ? ` (${city.country})` : "";
+      const popSuffix = city.population ? ` — Pop ${formatPopFull(city.population)}` : "";
+      opt.textContent = `#${idx + 1} ${city.name}${countrySuffix}${popSuffix}`;
+      fragment.appendChild(opt);
+    });
+
+    els.cityDropdownSelect.appendChild(fragment);
+    els.cityDropdownSelect.disabled = false;
+    if (els.cityDropdownMeta) {
+      els.cityDropdownMeta.textContent = `${sortedCities.length} available • Pop high → low`;
+    }
+    syncCityDropdownSelection();
+  }
+
+  // ------------------------------------------------------------------------
   // Load Cities from Python -> OpenStreetMap API
   // ------------------------------------------------------------------------
   async function loadCities(limit = state.limit, forceRefresh = false, scope = state.scope) {
@@ -648,9 +774,20 @@
     els.btnScopeUS.classList.toggle("active", scope === "us");
     els.btnTop25.classList.toggle("active", limit === 25);
     els.btnTop50.classList.toggle("active", limit === 50);
+    if (els.btnTop100) els.btnTop100.classList.toggle("active", limit === 100);
+    if (els.btnTop200) els.btnTop200.classList.toggle("active", limit === 200);
+
+    const loadingMsg = els.bubbleLoading.querySelector("p");
+    if (loadingMsg) {
+      loadingMsg.textContent = `Querying OpenStreetMap API for top ${limit} ${scope === "us" ? "United States" : "world"} cities…`;
+    }
 
     els.bubbleLoading.classList.remove("hidden");
     els.refreshCitiesBtn.disabled = true;
+    if (els.cityDropdownSelect) {
+      els.cityDropdownSelect.disabled = true;
+      els.cityDropdownSelect.innerHTML = `<option value="">Loading ${scope === "us" ? "United States" : "World"} cities…</option>`;
+    }
 
     try {
       const resp = await fetch(
@@ -659,10 +796,13 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
 
-      state.cities = data.cities || [];
+      state.cities = getCitiesSortedByPopulationDesc(data.cities || []);
       els.osmSourceText.textContent = data.source_label || "OpenStreetMap API v0.6 (Live)";
+      renderCityDropdown();
       renderBubbles();
     } catch (err) {
+      state.cities = [];
+      renderCityDropdown();
       els.osmSourceText.textContent = "OSM Connection Issue";
       els.bubbleStage.innerHTML = `<div class="bubble-loading"><p>Failed to load cities from server: ${escapeHtml(err.message)}</p></div>`;
     } finally {
@@ -716,6 +856,7 @@
 
   function selectCity(city) {
     state.selectedCityId = city.osm_id;
+    syncCityDropdownSelection();
     renderBubbles();
     els.searchResultsBar.classList.add("hidden");
     els.searchStatus.classList.add("hidden");
@@ -809,6 +950,7 @@
       }
 
       state.selectedCityId = null;
+      syncCityDropdownSelection();
       renderBubbles();
 
       const primary = results[0];
@@ -827,6 +969,7 @@
 
   async function navigateDirectCoordinates(lat, lon) {
     state.selectedCityId = null;
+    syncCityDropdownSelection();
     renderBubbles();
 
     setSearchStatus(`Navigated directly to coordinates ${lat.toFixed(5)}, ${lon.toFixed(5)}. Resolving OSM location…`);
@@ -1188,6 +1331,7 @@
 
       card.querySelector(".fav-view-btn").addEventListener("click", () => {
         state.selectedCityId = fav.osmId || null;
+        syncCityDropdownSelection();
         renderBubbles();
         activateMapView({
           title: fav.name,
@@ -1302,8 +1446,27 @@
   els.btnScopeUS.addEventListener("click", () => loadCities(state.limit, false, "us"));
   els.btnTop25.addEventListener("click", () => loadCities(25, false, state.scope));
   els.btnTop50.addEventListener("click", () => loadCities(50, false, state.scope));
+  if (els.btnTop100) {
+    els.btnTop100.addEventListener("click", () => loadCities(100, false, state.scope));
+  }
+  if (els.btnTop200) {
+    els.btnTop200.addEventListener("click", () => loadCities(200, false, state.scope));
+  }
   els.showFavoritesLink.addEventListener("click", scrollToFavorites);
+  if (els.toggleBubblesBtn) {
+    els.toggleBubblesBtn.addEventListener("click", () => {
+      setBubblesVisible(!state.bubblesVisible);
+    });
+  }
   els.refreshCitiesBtn.addEventListener("click", () => loadCities(state.limit, true, state.scope));
+  els.cityDropdownSelect.addEventListener("change", () => {
+    const selectedVal = els.cityDropdownSelect.value;
+    if (!selectedVal) return;
+    const city = state.cities.find((c) => String(c.osm_id) === selectedVal);
+    if (city) {
+      selectCity(city);
+    }
+  });
 
   els.mapFavoriteBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1343,13 +1506,14 @@
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (state.cities.length) renderBubbles();
+      if (state.cities.length && state.bubblesVisible) renderBubbles();
       if (state.mapActive) mapEngine.render();
     }, 100);
   });
 
-  // Boot: restore saved favorites from localStorage & load cities
+  // Boot: default bubbles visible, restore saved favorites from localStorage & load top 25 cities
+  setBubblesVisible(true);
   loadFavoritesFromStorage();
   renderFavorites();
-  loadCities(50, false);
+  loadCities(25, false);
 })();
