@@ -1,0 +1,68 @@
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-bottom" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-orb" aria-hidden="true">
+        <span class="brand-orb-core"></span>
+      </div>
+      <div>
+        <h1 class="brand-title">osm<span>Cities</span>.NET</h1>
+        <p class="brand-subtitle">Direct OpenStreetMap Major Cities &amp; Tile Explorer</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div id="osmSourceBadge" class="status-pill" title="OpenStreetMap API data source">
+        <span class="status-dot"></span>
+        <span id="osmSourceText">{{ osmSourceText() }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Bar Section (Above Bubble Group) -->
+  <app-search-panel
+    #searchPanel
+    (targetSelected)="onSearchTargetSelected($event)"
+    (targetEnriched)="onSearchTargetEnriched($event)"
+  ></app-search-panel>
+
+  <!-- Colorful Bubble Group Section -->
+  <app-bubble-cluster
+    [cities]="cities()"
+    [limit]="limit()"
+    [scope]="scope()"
+    [loading]="loadingCities()"
+    [loadError]="loadError()"
+    [selectedCityId]="selectedCityId()"
+    [favoritesCount]="favoritesService.favorites().length"
+    (scopeChanged)="onScopeChanged($event)"
+    (limitChanged)="onLimitChanged($event)"
+    (refreshRequested)="loadCities(limit(), true, scope())"
+    (citySelected)="selectCity($event)"
+    (favoritesJumpRequested)="scrollToFavorites()"
+  ></app-bubble-cluster>
+
+  <!-- Map Viewer Section (Below Bubbles) -->
+  <app-map-viewer
+    #mapViewer
+    [target]="activeTarget()"
+    [targetVersion]="targetVersion()"
+    [isFavorited]="isActiveTargetFavorited()"
+    (favoriteToggled)="toggleCurrentFavorite()"
+    (autoSelectFirstRequested)="autoSelectFirstCity()"
+  ></app-map-viewer>
+
+  <!-- Favorites List Section (Below Map Viewer) -->
+  <app-favorites-panel
+    #favoritesPanel
+    [favorites]="favoritesService.favorites()"
+    (viewFavorite)="onViewFavorite($event)"
+    (removeFavorite)="favoritesService.removeByKey($event)"
+    (clearAll)="favoritesService.clearAll()"
+    (exportCsv)="favoritesService.exportCsv()"
+  ></app-favorites-panel>
+</div>

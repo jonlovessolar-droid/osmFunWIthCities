@@ -1,0 +1,8 @@
+bin/
+obj/
+.cache/
+client/node_modules/
+client/.angular/
+client/dist/
+src/OsmCities.Api/wwwroot/
+.DS_Store
